@@ -6,6 +6,22 @@ button,a,nav{pointer-events:auto;color:#662e22;cursor:pointer;font:inherit;borde
 dialog{border:0;border-radius:24px;background:#fff2d6;color:#54291f;width:min(378px,93vw);margin:auto 3vw auto auto;padding:30px;box-shadow:0 16px 70px #38140742;max-height:84dvh}dialog::backdrop{background:#31151714}h2{font-size:26px;margin:14px 0}p{line-height:1.75;white-space:pre-line}.close{position:absolute;right:14px;top:10px;font-size:28px}.action{display:inline-block;border-radius:30px;padding:10px 16px;margin-top:10px}button:disabled{opacity:.55;cursor:default}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.poster{border-radius:7px;padding:12px 5px;color:#fff4cc;aspect-ratio:4/5;background-size:cover;font-weight:bold}.poster b{display:block;font:italic 52px Georgia}.poster span{display:block;font-size:12px;margin-top:8px}
 @media(max-width:760px){header{flex-direction:column;gap:16px}strong{font-size:24px}nav button{padding:8px 13px}footer{flex-direction:column;gap:14px;font-size:12px}dialog{margin:auto auto 2vh;max-height:48dvh;padding:23px}.poster{aspect-ratio:1}.poster b{font-size:32px}}
 header{align-items:flex-end;flex-direction:column;gap:10px}footer{align-items:end;flex-direction:row;justify-content:space-between}#contacts,#guide{background:#fff4dcde;color:#52291f;border-radius:15px;padding:10px 16px;line-height:1.7;font:13px/1.7 Georgia,serif;letter-spacing:.6px}#contacts a{display:block;color:inherit}.night footer>*{background:#101c36e8!important;color:#fff0cf!important}#guide{animation:hide 1s 5s forwards}@keyframes hide{to{opacity:0}}#time{font-size:13px}a:hover{text-decoration:underline}@media(max-width:760px){#guide{position:absolute;right:0;bottom:84px;font-size:12px}header{top:16px}footer{bottom:18px}}
+#regions,#rotateHint{display:none}
+body.portrait.ready:not(.aquatic) #regions{
+ display:flex;align-items:stretch;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(calc(100vw - 16px),510px);background:#fff3d9f5;border:1px solid #fff8;
+ border-radius:28px;box-shadow:0 5px 20px #08152a40;padding:4px
+}
+#regions button{flex:1;min-width:0;font-size:clamp(12px,3.45vw,15px);padding:0;min-height:42px;white-space:nowrap;border-radius:24px;font-weight:600}
+#regions button:last-child{flex:1.35}
+#regions button[aria-pressed=true]{background:#922e25;color:#fff1d4}
+.portrait.ready:not(.aquatic) footer{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);display:flex;flex-direction:row;align-items:flex-end;gap:4px}
+.portrait #contacts{padding:6px 11px;font-size:12px;line-height:1.42}
+.portrait #rotateHint{display:block;font:11px/1.5 system-ui;letter-spacing:.5px;padding:4px 6px;border-radius:9px}
+.portrait #guide{position:fixed;top:132px;bottom:auto;right:3vw;line-height:1.6;padding:6px 10px;font-size:12px}
+@media(max-height:690px){.portrait #guide{display:none}.portrait #contacts{font-size:11px}}
+@media(max-width:350px){.portrait header nav button{padding-inline:10px}.portrait #rotateHint{font-size:10px}.portrait #contacts{font-size:11px}}
+
 </style>
 <body class="night"><style>
 body{background-attachment:fixed}
@@ -35,7 +51,7 @@ body:not(.ready) #guide{animation:none}
 <div id="cover"><button id="enter" aria-label="欢迎来到李淇凡的个人网站，点击进入影院"><span>欢迎来到李淇凡的个人网站</span></button></div>
 <button id="leave" hidden>‹ 返回全景</button>
 <canvas></canvas><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
-<footer><div id="contacts"></div><span id="guide"></span></footer>
+<footer><div id="contacts"></div><span id="guide"></span><span id="rotateHint">横屏看更完整</span></footer><div id="regions" role="group" aria-label="区域导航"></div>
 <div id="tip" hidden></div><dialog><button class="close" aria-label="关闭">×</button><section></section></dialog>
 <script src="content.js"></script><script type="module">const T=(()=>{/**
  * @license
@@ -928,7 +944,7 @@ function tex(w,h,draw){
 const film=tex(768,432,g=>{
  let grad=g.createRadialGradient(390,190,16,380,210,460);grad.addColorStop(0,'#ffedbe');grad.addColorStop(1,'#c57950');g.fillStyle=grad;g.fillRect(0,0,768,432)
  for(let i=0;i<47000;i++){g.fillStyle=i%2?'#fff2':'#551b1217';g.fillRect(rand()*768,rand()*432,2,2)}
- g.fillStyle='#71372a';g.font='bold 45px Georgia';g.textAlign='center';g.fillText('You Can See Everything',384,224)
+ g.fillStyle='#71372a';g.font='bold 52px Microsoft YaHei, PingFang SC, sans-serif';g.textAlign='center';g.fillText('你好呀，我是李淇凡',384,224)
 })
 obj(new T.PlaneGeometry(3.55,2.04),film,1.73,2.62,-1.6).rotation.y=-Math.PI/2
 id=8
@@ -1033,7 +1049,7 @@ else section.innerHTML=[
 '<h2>'+C.quote+'</h2><p>'+C.status+'</p>','<p>等待施工</p>','<h2>联系 nanami</h2>'+contact][k]
 D.showModal()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(+b.dataset.id))
-$('.close').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};D.onclose=()=>active=-1
+$('.close').onclick=()=>D.close();D.onpointerdown=e=>{if(e.target===D)D.close()};D.onclose=()=>active=-1
 onkeydown=e=>{if(!ready&&e.key==='Enter'&&!e.repeat){e.preventDefault();document.getElementById("enter").click();return}if(e.key==='Escape'){if(!ready)arrive();else if(active===8)leave()}
 if(ready&&!D.open&&e.key.startsWith('Arrow')){keys[e.key]=1;goal=pos;e.preventDefault()}}
 onkeyup=e=>delete keys[e.key];onblur=()=>keys={}
@@ -1041,12 +1057,109 @@ const ray=new T.Raycaster(),names=['前台 · 简介','放映厅 · 作品集','
 function pick(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);return ray.intersectObjects(hits,false)[0]}
 const pointers=new Map(),clamp=T.MathUtils.clamp
 let yaw=-.647,pitch=.545,scale=1,angle=yaw,elev=pitch,drag=false,velocity=0,stamp=0
-function magnify(f){scale=clamp(scale*f,.36,1.42)}
+// Portrait map controls. Shifts are in camera-plane world units.
+const areas=[
+ ['全岛',null,-.647,.545,0],
+ ['前台',[-4.46,1.99,-1.71],-.26,.39,6.2],
+ ['影厅',[-.18,2,-1.53],-.82,.49,8.65],
+ ['天台',[-2.72,5.23,-3.09],-.26,.48,8.3],
+ ['猫摊',[-5.5,1.42,2.97],-.28,.32,4.8],
+ ['海滩',[5.65,1.06,6.95],-.52,.52,9.9],
+ ['水族馆',[-2,2.54,-4.345],Math.PI,.18,9.54]
+]
+const pan=new T.Vector2(),drift=new T.Vector2(),axisX=new T.Vector3(),axisY=new T.Vector3()
+const regions=$('#regions')
+let portrait=false,region=0,fit=0,pairing=false,panTime=0
+function highlight(i){
+ region=i
+ for(const [j,b] of [...regions.children].entries())b.setAttribute('aria-pressed',String(j===i))
+}
+function goArea(i){
+ if(active===8)leave()
+ let [,point,a,e,w]=areas[i]
+ velocity=0;drift.set(0,0);yaw=a;pitch=e
+ scale=point?w/(fit*aspect):1
+ if(point){
+  let [x,y,z]=point
+  pan.set(x*Math.cos(a)-(z-1)*Math.sin(a),(y-1.14)*Math.cos(e)-(x*Math.sin(a)+(z-1)*Math.cos(a))*Math.sin(e))
+ }else pan.set(0,0)
+ highlight(i)
+}
+areas.forEach(([title],i)=>{
+ let b=document.createElement('button')
+ b.textContent=title;b.onclick=()=>goArea(i);regions.append(b)
+})
+function mobileSize(){
+ const enabled=aspect<1&&(mobile||matchMedia('(pointer:coarse)').matches)
+ const changed=enabled!==portrait
+ portrait=enabled;document.body.classList.toggle('portrait',portrait)
+ // Project the footprint including the beach and reserve space for both bars.
+ fit=Math.max(26.1/aspect,17/Math.max(.42,1-244/innerHeight))
+ if(changed){
+  scale=1;pan.set(0,0);drift.set(0,0);velocity=0
+  yaw=-.647;pitch=.545;highlight(0)
+ }else if(portrait&&region>=0)goArea(region)
+}
+function limitPan(){
+ const w=fit*aspect*scale
+ // Constrain the focus to a padded ellipse within the projected island.
+ const reach=clamp((1.14-scale)*2.55,.34,1)
+ let rx=reach*(11.45-.025*w),ry=reach*(4.35+5.15*Math.sin(pitch))
+ const r=Math.hypot(pan.x/rx,pan.y/ry)
+ if(r>1){pan.divideScalar(r);drift.multiplyScalar(.3)}
+ // The centre must stay within reach of at least one projected island landmark.
+ let best=Infinity,bx=0,by=0
+ for(const [x,y,z] of [[0,0,0],[-7,.3,-5],[-7,.3,4],[5,0,-5],[4,0,3],[7,0,8],[2,0,9],...areas.slice(1).map(a=>a[1])]){
+  let u=x*Math.cos(yaw)-(z-1)*Math.sin(yaw)
+  let v=(y-1.14)*Math.cos(pitch)-(x*Math.sin(yaw)+(z-1)*Math.cos(yaw))*Math.sin(pitch)
+  const d=Math.max(Math.abs(u-pan.x),Math.abs(v-pan.y)*aspect)
+  if(d<best){best=d;bx=u;by=v}
+ }
+ const bound=Math.max(2.9,w*.39)
+ if(best>bound){pan.x=bx+(pan.x-bx)*bound/best;pan.y=by+(pan.y-by)*bound/best;drift.multiplyScalar(.4)}
+}
+function midpoint(){
+ const [a,b]=pointers.values()
+ return new T.Vector2((a.clientX+b.clientX)*.5-innerWidth*.5,innerHeight*.5-(a.clientY+b.clientY)*.5)
+}
+function panPinch(e){
+ const before=midpoint(),dist=distance(),was=scale,prev=pan.clone()
+ pointers.set(e.pointerId,e)
+ magnify(Math.max(10,dist)/Math.max(10,distance()))
+ // Keep the same world point beneath the moving midpoint.
+ const unit=fit/innerHeight
+ pan.addScaledVector(before,was*unit).addScaledVector(midpoint(),-scale*unit)
+ limitPan()
+ const dt=clamp((e.timeStamp-panTime)/1000,.008,.06)
+ drift.lerp(pan.clone().sub(prev).multiplyScalar(1/dt),.38).clampLength(0,11)
+ panTime=e.timeStamp
+}
+function touchPick(e){
+ const hit=pick(e)
+ const exact=hit?.object.userData.id
+ if(!portrait||e.pointerType==='mouse'||(exact>=0&&exact!==7))return hit
+ // Prefer a direct hit, then look for a visible attraction around the fingertip.
+ for(let radius of exact===7?[7]:[7,14,20]){
+  for(let j=0;j<8;j++){
+   let a=j*Math.PI/4
+   let h=pick({clientX:e.clientX+radius*Math.cos(a),clientY:e.clientY+radius*Math.sin(a)})
+   if(h?.object.userData.id>=0&&h.object.userData.id!==7)return h
+  }
+ }
+ return hit
+}
+
+
+function magnify(f){scale=clamp(scale*f,portrait?.155:.36,portrait?1.08:1.42)}
 canvas.onwheel=e=>{e.preventDefault();if(active===8)leave();magnify(Math.exp(clamp(e.deltaY*(e.deltaMode?16:1),-300,300)*.0012))}
 canvas.onpointerdown=e=>{
  if(!ready||e.button!==0)return
- canvas.setPointerCapture(e.pointerId);tip.hidden=true;drag=pointers.size>0;velocity=0
+ if(e.pointerType==='touch')e.preventDefault();canvas.setPointerCapture(e.pointerId);tip.hidden=true;drag=pointers.size>0;velocity=0
  pointers.set(e.pointerId,e);stamp=e.timeStamp
+ if(portrait){
+  drift.set(0,0);panTime=e.timeStamp
+  pairing=pointers.size>=2
+ }
 }
 function distance(){let [a,b]=pointers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 canvas.onpointermove=e=>{
@@ -1056,19 +1169,25 @@ canvas.onpointermove=e=>{
  if(!drag&&Math.hypot(u,v)<6)return
  drag=true
  if(active===8)leave()
+ if(portrait){
+  if(region>=0)highlight(-1)
+  if(pairing&&pointers.size<2)return
+  if(pointers.size>=2){panPinch(e);return}
+ }
  if(pointers.size>=2){let d=distance();pointers.set(e.pointerId,e);magnify(Math.max(1,d)/Math.max(1,distance()))}
  else{let shift=-u*(mobile?.009:.006);yaw+=shift;pitch=clamp(pitch+v*.005,.19,1.19);velocity=clamp(shift*1000/Math.max(12,e.timeStamp-stamp),-2,2);stamp=e.timeStamp;pointers.set(e.pointerId,e)}
  return}
  if(!ready||e.pointerType==='touch')return;let k=pick(e)?.object.userData.id;tip.hidden=!names[k];canvas.style.cursor=tip.hidden?'default':'pointer';tip.textContent=names[k];tip.style.left=Math.max(88,Math.min(innerWidth-88,e.clientX))+'px';tip.style.top=e.clientY+'px'}
 canvas.onpointerleave=()=>tip.hidden=true
-canvas.onpointercancel=e=>{pointers.delete(e.pointerId);drag=true;velocity=0}
+canvas.onpointercancel=e=>{pointers.delete(e.pointerId);drag=true;velocity=0;drift.set(0,0)}
 canvas.onpointerup=e=>{
  if(!pointers.delete(e.pointerId))return
+ if(portrait&&e.timeStamp-panTime>85)drift.set(0,0)
  if(e.timeStamp-stamp>80)velocity=0
  if(drag)return
- let h=pick(e),k=h?.object.userData.id;if(active===8&&k!==8)return leave();if(k===7){let best=Infinity;for(let i=0;i<=100;i++){let [x,z]=path(i/100),d=Math.hypot(x-h.point.x,z-h.point.z);if(d<best){goal=i/100;best=d}}}else if(k>=0)show(k)}
+ let h=touchPick(e),k=h?.object.userData.id;if(active===8&&k!==8)return leave();if(k===7){let best=Infinity;for(let i=0;i<=100;i++){let [x,z]=path(i/100),d=Math.hypot(x-h.point.x,z-h.point.z);if(d<best){goal=i/100;best=d}}}else if(k>=0)show(k)}
 let mobile,aspect
-function size(){aspect=innerWidth/innerHeight;mobile=innerWidth<=760;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(innerWidth,innerHeight);$('#guide').textContent=mobile?'拖动旋转，双指缩放，轻触探索':'拖动旋转，滚轮缩放，点击探索'}
+function size(){aspect=innerWidth/innerHeight;mobile=innerWidth<=760;mobileSize();R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(innerWidth,innerHeight);$('#guide').textContent=portrait?'单指旋转，双指平移或缩放':mobile?'拖动旋转，双指缩放，轻触探索':'拖动旋转，滚轮缩放，点击探索'}
 onresize=size;size()
 const focus=[[-4.5,2,-1.85],[0,2,-1.5],[-2.6,5,-3],[-5.42,1.4,2.92],[6,1,6],[-4.5,2,-1.85],null,null,[-2,2.54,-4.345]],center=new T.Vector3(0,1.5,1),target=center.clone()
 // Static repeated meshes share a draw call. Keep individual meshes for picking.
@@ -1107,12 +1226,13 @@ waves.forEach((w,i)=>{w.position.y=-.073+.021*Math.sin(now*.0017+i);w.rotation.y
 if(!pointers.size&&active<0){yaw+=velocity*dt;velocity*=Math.exp(-dt*8)}
 let tour=active===2?clamp((now-entered-580)/1150,0,1):1
 tour=tour*tour*(3-2*tour)
-let full=Math.max(19.9,26.6/aspect),zoom=active<0?full*scale:(mobile?10/aspect:Math.max(8,14/aspect))*(1+.2*(1-tour)),ease=1-Math.exp(-dt*6)
+let full=portrait?fit:Math.max(19.9,26.6/aspect),zoom=active<0?full*scale:(mobile?10/aspect:Math.max(8,14/aspect))*(1+.2*(1-tour)),ease=1-Math.exp(-dt*6)
 if(active===8)zoom=Math.max(4.6,8.86/aspect)
 let aim=active<0?yaw:active===8?Math.PI:-.647-(1-tour)*.72
 angle+=Math.atan2(Math.sin(aim-angle),Math.cos(aim-angle))*(1-Math.exp(-dt*(active<0?15:6)))
 elev+=((active<0?pitch:active===8?.035:.545)-elev)*ease
-span=span?span+(zoom-span)*ease:full
+let tracking=portrait&&active<0&&pairing&&pointers.size>1
+span=tracking?zoom:span?span+(zoom-span)*ease:full
 let u=flying?clamp((now-launch)/3250,0,1):ready?1:0
 if(flying&&u===1)arrive()
 let far=1-u*u*u*(10+u*(6*u-15))
@@ -1120,12 +1240,21 @@ let height=span*Math.exp(2.13*far)
 target.set(...(focus[active]||[0,1.14,1]))
 if(active===2)target.lerp(new T.Vector3(-7.15,2.2+tour*2.4,.1-tour*4),1-tour)
 if(active>=0&&active!==8){if(mobile)target.y-=height*.215;else target.addScaledVector(new T.Vector3(Math.cos(angle),0,-Math.sin(angle)),Math.min(2.45,height*aspect*.163))}
-center.lerp(target,ease)
+if(portrait&&active<0){
+ if(!pointers.size&&region<0){
+  pan.addScaledVector(drift,dt);drift.multiplyScalar(Math.exp(-dt*10));limitPan()
+ }
+ axisX.set(Math.cos(angle),0,-Math.sin(angle))
+ axisY.set(-Math.sin(angle)*Math.sin(elev),Math.cos(elev),-Math.cos(angle)*Math.sin(elev))
+ target.addScaledVector(axisX,pan.x).addScaledVector(axisY,pan.y)
+}
+center.lerp(target,tracking?1:ease)
 foot.visible=visitor.visible=!(active===8&&z<-4.3)
 const az=angle+.45*far,tilt=elev-.23*far
 cam.position.set(Math.sin(az)*Math.cos(tilt),Math.sin(tilt),Math.cos(az)*Math.cos(tilt)).multiplyScalar(42+far*32).add(center);cam.lookAt(center)
 Object.assign(cam,{left:-height*aspect/2,right:height*aspect/2,top:height/2,bottom:-height/2});cam.updateProjectionMatrix();aquarium.draw(dt,az,tilt,night,active===8||scale<.68);R.render(S,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
+
 
 
 

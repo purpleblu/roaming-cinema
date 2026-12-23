@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>漫游电影院 · nanami</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>李淇凡的个人网站</title>
 <style>
 *{box-sizing:border-box}body{height:100dvh;margin:0;color:#582a21;font:15px system-ui,"Microsoft YaHei",sans-serif;background:linear-gradient(120deg,#ffbe96,#ffe5c4 48%,#a3ccda);overflow:hidden}body:before{content:"";position:fixed;inset:0;background:linear-gradient(150deg,#111735,#244572 70%,#52688c);opacity:0;transition:.7s}.night:before{opacity:1}.night header,.night footer{color:#fff1c5}
 canvas{position:fixed;inset:0;touch-action:none}header,footer{position:fixed;left:3.4vw;right:3.4vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:4vh}footer{bottom:4vh;font-size:13px;letter-spacing:1px}strong{font:900 28px Georgia,serif;letter-spacing:3px}small{display:block;letter-spacing:3px;font: bold 10px Georgia;letter-spacing:3px;margin-top:5px}
@@ -39,7 +39,15 @@ body:not(.ready):not(.flying) canvas{opacity:.001;pointer-events:none}body.flyin
 body:not(.ready) #guide{animation:none}
 #cover{position:fixed;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 52%,#151f30 0%,#0d1421 53%,#080d16 100%);transition:opacity .78s ease}
 #enter{display:grid;place-items:center;width:100%;height:100%;color:#ede8df;padding:0;background:transparent;touch-action:manipulation}
-#enter span{font:400 clamp(16px,min(5.6vw,3.1vw + 10px,7vh),46px)/1.5 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;letter-spacing:.16em;padding-left:.16em;white-space:nowrap;animation:appear 1.15s ease-out both;transition:opacity .46s}
+#enter span{display:block;width:min(84vw,78vh,730px);animation:appear 1.15s ease-out both;transition:opacity .46s}
+#enter span img{display:block;width:100%}
+.autograph{position:fixed;z-index:5;pointer-events:none;top:max(4vh,env(safe-area-inset-top));left:3.4vw;width:126px;height:32px;overflow:hidden}
+.autograph img{width:100%;display:block}
+body:not(.night) .autograph img{filter:invert(1)}
+.aquatic .autograph{display:none}
+@media(max-width:760px){.autograph{width:100px;height:26px;top:max(22px,env(safe-area-inset-top))}}
+@media(max-width:435px){.ready .autograph{top:78px}}
+@media(orientation:landscape){#enter span{width:min(74vw,137vh,730px)}}
 #enter:focus-visible{outline:none}
 #enter:focus-visible span{outline:1px solid #ede8df77;outline-offset:12px}
 @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -48,12 +56,12 @@ body:not(.ready) #guide{animation:none}
 @media(prefers-reduced-motion:reduce){#enter span,#sky i{animation:none}}
 </style>
 <div id="sky" aria-hidden="true"></div>
-<div id="cover"><button id="enter" aria-label="欢迎来到李淇凡的个人网站，点击进入影院"><span>欢迎来到李淇凡的个人网站</span></button></div>
+<div id="cover"><button id="enter" aria-label="Hiiii~ 欢迎来到李淇凡的个人网站，点击进入"><span><img src="personal-website-title-white.png" alt="Hiiii~ 欢迎来到李淇凡的个人网站"></span></button></div>
 <button id="leave" hidden>‹ 返回全景</button>
-<canvas></canvas><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
+<canvas></canvas><div class="autograph" aria-hidden="true"><img src="portfolio/assets/signature-white.png" alt=""></div><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
 <footer><div id="contacts"></div><span id="guide"></span><span id="rotateHint">横屏看更完整</span></footer><div id="regions" role="group" aria-label="区域导航"></div>
 <div id="tip" hidden></div><dialog><button class="close" aria-label="关闭">×</button><section></section></dialog>
-<script src="content.js"></script><script type="module">const T=(()=>{/**
+<script src="content.js?v=2"></script><script type="module">const T=(()=>{/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -1045,8 +1053,8 @@ if(k===8){
 }
 if(k===1||k===2)list(k)
 else section.innerHTML=[
-'<small>BOX OFFICE</small><h2>'+C.name+' · '+C.chinese+'</h2><p>'+C.bio+'<br>'+C.home+'</p><b>'+C.tags.join(' / ')+'</b>'+C.experience.map(x=>'<p>'+x+'</p>').join('')+contact+(C.resume?'<a class="action" download href="'+C.resume+'">下载简历</a>':'<button disabled class="action">下载简历 · 待上传</button>'),'','',
-'<h2>'+C.quote+'</h2><p>'+C.status+'</p>','<p>等待施工</p>','<h2>联系 nanami</h2>'+contact][k]
+'<small>BOX OFFICE</small><h2>'+C.chinese+'</h2><p>'+C.bio+'<br>'+C.home+'</p><b>'+C.tags.join(' / ')+'</b>'+C.experience.map(x=>'<p>'+x+'</p>').join('')+contact+(C.resume?'<a class="action" download href="'+C.resume+'">下载简历</a>':'<button disabled class="action">下载简历 · 待上传</button>'),'','',
+'<h2>'+C.quote+'</h2><p>'+C.status+'</p>','<p>等待施工</p>','<h2>联系李淇凡</h2>'+contact][k]
 D.showModal()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(+b.dataset.id))
 $('.close').onclick=()=>D.close();D.onpointerdown=e=>{if(e.target===D)D.close()};D.onclose=()=>active=-1

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>李淇凡 Li Qifan — 出海运营与 AI 产品</title>
-<meta name="description" content="李淇凡的个人作品集。带领 40 人团队运营山东财经大学官方抖音，任期涨粉 22k+。这里收录了我的英语学习工具、视频作品和交互实验。">
+<title>李淇凡 Li Qifan — 运营与 AI 产品</title>
+<meta name="description" content="李淇凡的个人作品集。带领 40 人团队运营山东财经大学官方抖音，任期涨粉 22k+。这里收录了我的AI 视频工具、视频作品和交互实验。">
 <link rel="icon" href="bloom.svg">
 <script>
 const systemTheme=matchMedia('(prefers-color-scheme: dark)')
@@ -13,9 +13,9 @@ function setTheme(choice){
 }
 try{setTheme(localStorage.getItem('qifan-theme'))}catch{setTheme()}
 </script>
-<link rel="stylesheet" href="style.css">
-<script defer src="content.js"></script>
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="content.js?v=2"></script>
+<script defer src="main.js?v=2"></script>
 <script defer src="flower.js"></script>
 </head>
 <body id="top">
@@ -23,7 +23,7 @@ try{setTheme(localStorage.getItem('qifan-theme'))}catch{setTheme()}
   <nav id="nav" aria-label="主导航">
     <a href="#selected">精选</a><a href="#video">视频</a><a href="#lab">实验</a><a href="#about">关于</a>
     <a href="#contact">联系</a><a href="resume.pdf" download="李淇凡-简历.pdf">简历下载 ↓</a>
-    <a href="https://purpleblu.github.io/roaming-cinema/">漫游电影院 ↗</a>
+    <a href="https://purpleblu.github.io/roaming-cinema/">个人主页 ↗</a>
   </nav>
   <a class="signature" href="#top" aria-label="李淇凡作品集，返回顶部"><img class="light" src="assets/signature-black.png" alt=""><img class="dark" src="assets/signature-white.png" alt=""></a>
   <button id="theme" aria-label="切换深浅模式"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
@@ -38,8 +38,8 @@ try{setTheme(localStorage.getItem('qifan-theme'))}catch{setTheme()}
   </div>
   <canvas aria-label="一朵由金黄色粒子组成的花，触碰花瓣可以拨动粒子"></canvas>
   <div class="direction">
-    <h2>出海运营与 AI 产品</h2>
-    <p>从校园短视频到英语学习工具，<br>我在意人为什么停下来，<br>又为什么愿意回来。</p>
+    <h2>运营与 AI 产品</h2>
+    <p>从校园官抖运营到 AI 视频工具，<br>我在意人为什么停下来，<br>又为什么愿意回来。</p>
   </div>
   <div class="base">
     <a href="#overview" class="scroll micro"><svg width="17" height="30" viewBox="0 0 17 30" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8.5 0v28m-7-7 7 7 7-7"/></svg>Scroll</a>
@@ -50,92 +50,32 @@ try{setTheme(localStorage.getItem('qifan-theme'))}catch{setTheme()}
 <section id="overview" class="block">
   <div class="split"><h2 class="micro">What I do</h2>
   <div><p class="statement">我做内容，也做产品。</p>
-    <p class="intro">运营校官方抖音时，我从播放和分享里找选题。做英语学习工具时，我把同样的好奇心放在另一个问题上，怎样让人明天还想再练一次？</p></div></div>
+    <p class="intro">运营学校官抖时，我找选题擅长抓热点，用剪辑赋予视频意义，用创意讲好校园故事。<br>做Eyesball视频创作产品时，我抓住人工剪辑繁琐低效的痛点，用模板和工作流去优化视频特效的制作，同时用炫酷的创意吸引用户眼球。</p>
+    <p class="bio"></p></div></div>
   <dl id="numbers"></dl>
   <div class="split index"><h2 class="micro">Index</h2>
-    <nav aria-label="作品分类"><a href="#product">AI 产品<sup>1</sup></a><a href="#video">视频运营<sup>2</sup></a><a href="#aigc">AIGC 创作<sup>3</sup></a><a href="#skills">模板与 Skill<sup>4</sup></a></nav>
+    <nav aria-label="作品分类" id="index-links"></nav>
   </div>
 </section>
 <section id="selected" class="block">
-  <div class="headline"><h2>精选案例<sup>3</sup></h2><span class="micro">Selected works</span></div>
-  <article id="product" class="case">
-    <div class="visual learning" id="english-media">
-      <span class="micro">学习流程 &nbsp; / &nbsp; Learning loop</span>
-      <ol><li>意象记忆<sup>01</sup></li><li>打怪抽查<sup>02</sup></li><li>收集装扮<sup>03</sup></li></ol>
-      <span class="micro">846 words &nbsp; ↻</span>
-    </div>
-    <div class="copy">
-      <span class="micro">01 &nbsp; / &nbsp; AI Product</span>
-      <h3>英语学习工具</h3>
-      <p>把背词和口语练习做成一局可以随时开始的游戏。</p>
-      <dl>
-        <dt>角色</dt><dd>独立设计与开发，持续迭代</dd>
-        <dt>问题</dt><dd>看着释义觉得熟悉，合上词表却不一定说得出来。</dd>
-        <dt>做法</dt><dd>先用意象建立联想，再让怪物随机出题。答题后收集碎片，逐步解锁装扮。</dd>
-        <dt>成果</dt><dd>收录 846 个单词，串起记忆、抽查和养成三个环节。</dd>
-        <dt>复盘</dt><dd>装扮能给人再玩一局的理由。下一步我想验证，隔天抽查时，哪些词真的记住了。</dd>
-      </dl>
-    </div>
-  </article>
-  <article id="campus" class="case reverse">
-    <div class="visual campus"><span class="micro">山东财经大学 &nbsp; / &nbsp; 2024.10 — 2026.05</span>
-    <div>22k<sup>+</sup><small>任期内账号净增粉丝</small></div>
-    <span class="micro">Douyin &nbsp; · &nbsp; 内容运营</span></div>
-    <div class="copy">
-      <span class="micro">02 &nbsp; / &nbsp; Content Operations</span>
-      <h3>校官方抖音</h3>
-      <p>和 40 人团队一起，把校园日常拍成同学们愿意转发的短片。</p>
-      <dl>
-        <dt>角色</dt><dd>视创组组长、校官方抖音号总负责人</dd>
-        <dt>问题</dt><dd>多人轮流拍摄，怎样既能按时更新，又能留出时间尝试新选题？</dd>
-        <dt>做法</dt><dd>按周排期，把选题池、三审三校和数据复盘连起来。我也参与策划、分镜、现场调度和后期。</dd>
-        <dt>成果</dt><dd>任期内涨粉 22k+，个人累计产出 30 余条成片，单条最高播放 72.8 万。</dd>
-        <dt>复盘</dt><dd>《你和冬天一起来了》被分享了 1.1 万次。再挑校园题材时，我会先问，这条视频让人想起了谁？</dd>
-      </dl>
-      <a class="link" href="#video">查看四条代表作 ↓</a>
-    </div>
-  </article>
-  <article id="cinema" class="case">
-    <div class="cinema"><button id="turn" aria-label="切换电影院正面和背面"><img src="assets/front.webp" alt="海边的微缩电影院"><img src="assets/rear.webp" alt="电影院背面的玻璃水族馆" loading="lazy"><span>看背面 ↻</span></button></div>
-    <div class="copy">
-      <span class="micro">03 &nbsp; / &nbsp; Interactive Web</span>
-      <h3>漫游电影院</h3>
-      <p>我把个人网站放进了一座可以绕着走的海边电影院。</p>
-      <dl>
-        <dt>角色</dt><dd>个人项目，场景设计与交互开发</dd>
-        <dt>问题</dt><dd>怎么让访客自由探索，又能直接找到作品和联系方式？</dd>
-        <dt>做法</dt><dd>从等距视角搭建低多边形场景，把简介放在前台、作品放进放映厅，再给每个去处配上导航。</dd>
-        <dt>成果</dt><dd>上线桌面和手机两种布局，提供傍晚与夜场两种光照。绕到背面还能看到玻璃水族馆。</dd>
-        <dt>复盘</dt><dd>手机上容易点偏的场景入口，我另外做成了底部按钮。找作品的人可以直达，想逛的人可以慢慢走。</dd>
-      </dl>
-      <a class="link" href="https://purpleblu.github.io/roaming-cinema/">进入漫游电影院 ↗</a>
-    </div>
-  </article>
+  <div class="headline"><h2>精选案例</h2><span class="micro">Selected works</span></div>
+  <div id="product"></div>
+  <div id="campus"></div>
 </section>
-<section id="video" class="block">
-  <div class="headline"><h2>视频运营<sup>2</sup></h2><span class="micro">Douyin &nbsp; / &nbsp; 04 films</span></div>
-  <div id="films"></div>
-</section>
-<section id="aigc" class="block split">
-  <h2 class="micro">AIGC 创作<sup>3</sup></h2>
-  <div class="copy"><h3>《我需要创意》</h3><p>一部三分多钟的小组短片。我们把波普漫画海报的平面语言和三维场景放进同一支片子里。</p>
-  <p>制作全程只用各家 AI 工具的免费额度。每次生成的机会有限，我们先把构图、色彩和镜头动作写进提示词，再逐轮调整。</p>
-  <span class="muted">小组创作　/　未公开放映</span></div>
-  <div id="film-media" hidden></div>
-</section>
+<section id="creative" class="block"></section>
 <section id="lab" class="block split">
   <h2 class="micro">实验作品 &nbsp; / &nbsp; Lab</h2><div id="experiments"></div>
 </section>
-<section id="skills" class="block split">
+<section id="templates" class="block split">
   <h2 class="micro">模板与 Skill<sup>4</sup></h2>
   <div class="copy"><h3>建设中</h3><p>正在整理 5 套网页模板，也在开发 Agent Skill。第一套模板来自<a class="link" href="#cinema">漫游电影院</a>。</p>
   <div id="resources"></div></div>
+  <div id="cinema"></div>
 </section>
 <section id="about" class="block split">
   <h2 class="micro">关于我 &nbsp; / &nbsp; About</h2>
   <div class="copy"><h3>你好，我是李淇凡。</h3>
-  <p>来自昆明，现居济南，山东财经大学数字媒体技术专业大三在读。我在寻找出海运营、增长与 AI 产品方向的机会。</p>
-  <p>除了做内容和开发个人项目，我还在 AI 猎头公司 TTC 实习过。服务 10 余家客户，推荐了 50 余名候选人，其中 1 人拿到录用通知。</p>
+  <p class="bio"></p>
   <div id="contact">
     <a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com ↗</a>
     <a href="tel:+8618987584334">+86 189 8758 4334</a>
@@ -143,7 +83,11 @@ try{setTheme(localStorage.getItem('qifan-theme'))}catch{setTheme()}
   </div></div>
 </section>
 </main>
-<footer><a href="https://purpleblu.github.io/roaming-cinema/">回漫游电影院 ↗</a>
+<footer><a href="https://purpleblu.github.io/roaming-cinema/">回个人主页 ↗</a>
 <a class="signature" href="#top" aria-label="返回顶部"><img class="light" src="assets/signature-black.png" alt=""><img class="dark" src="assets/signature-white.png" alt=""></a><a href="#top">回到顶部 ↑</a></footer>
-<dialog aria-label="作品数据截图"><button aria-label="关闭">×</button><img alt="抖音作品数据详情"></dialog>
+<dialog id="collection" aria-labelledby="category-title">
+  <div class="bar"><h2 id="category-title"></h2><button aria-label="关闭列表">×</button></div>
+  <div id="rows"></div>
+</dialog>
+<dialog id="evidence" aria-label="作品数据截图"><button aria-label="关闭">×</button><img alt="抖音作品数据详情"></dialog>
 </body></html>

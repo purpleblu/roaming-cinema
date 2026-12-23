@@ -1035,7 +1035,7 @@ function leave(){
 }
 $('#leave').onclick=leave
 function list(k){let works=k===1,items=works?C.works:C.articles
-section.innerHTML=works?'<small>SCREEN 01</small><h2>作品集</h2><div class="grid"></div>':'<small>ROOFTOP</small><h2>天台文章</h2>'+(items.length?'':'<p>第一篇文章正在准备中。</p>')
+section.innerHTML=works?'<small>SCREEN 01</small><h2>作品集</h2><a class="action" style="margin:0 0 16px" href="./portfolio/">进入完整作品集 ↗</a><div class="grid"></div>':'<small>ROOFTOP</small><h2>天台文章</h2>'+(items.length?'':'<p>第一篇文章正在准备中。</p>')
 items.forEach((o,i)=>{let b=document.createElement('button');b.className=works?'poster':'action';if(works){b.style.backgroundColor=o.color;if(o.cover)b.style.backgroundImage='linear-gradient(#0001,#0009),url('+o.cover+')';b.innerHTML='<b>0'+(i+1)+'</b>'+o.title+'<span>'+o.type+'</span>'}else b.textContent=o.title
 b.onclick=()=>{section.innerHTML='<button>← 返回列表</button><h2>'+o.title+'</h2><p>'+(o.type||'')+'</p><p>'+(o.body||'作品详情筹备中。')+'</p>'+(o.url?'<a class="action" href="'+o.url+'" target="_blank" rel="noopener">查看原作 ↗</a>':'');section.querySelector('button').onclick=()=>list(k)};(works?$('.grid'):section).append(b)})}
 function show(k){if(k===6)return toggle();velocity=0;entered=performance.now();active=k;tip.hidden=true;keys={}

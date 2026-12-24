@@ -187,3 +187,6 @@ footer{height:125px}
  .stats{gap:10px 14px;font-size:13px}
 }
 
+
+#creative .art{margin-top:1.6em;max-width:40em}
+#rows .art:has(img[src$="wo-xuyao-chuangyi-hunter-cover.jpg"])+p{display:none}

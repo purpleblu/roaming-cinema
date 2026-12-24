@@ -65,12 +65,13 @@ groups.forEach(([key,group],i)=>{
   const item=group.items.find(w=>w.id===group.featured)||group.items[0]
   if(!item)return
   const mount=$('#'+mounts[i])
-  const art=visual(item)
+  const inlineArt=item.id==='creative' ? visual(item) : ''
+  const art=inlineArt?'':visual(item)
   const heading=key==='skills'?'<span class="micro">Interactive Web</span>':`<h2 class="micro">${label}${item.date?'　/　'+item.date:''}</h2>`
   mount.className+=(art?' case':' split')+(i===1?' reverse':'')
   mount.innerHTML=`${art||heading}<div class="copy">
-    ${art?heading:''}<h3>${item.title}</h3>${body(item)}
-    <a class="browse" href="#${key}">${key==='video'?'查看视频代表作':'查看'+group.title+'作品集'} ↗</a></div>`
+    ${art?heading:''}<h3>${item.title}</h3>${inlineArt}${body(item)}
+    <a class="browse" href="#${key}">${key==='video'?'查看内容运营代表作':'查看'+group.title+'作品集'} ↗</a></div>`
 })
 if($('#turn'))$('#turn').onclick=e=>{
   const rear=e.currentTarget.classList.toggle('rear')

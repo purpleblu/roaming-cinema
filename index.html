@@ -42,8 +42,13 @@ body:not(.ready) #guide{animation:none}
 #enter span{display:block;width:min(84vw,78vh,730px);animation:appear 1.15s ease-out both;transition:opacity .46s}
 #enter span img{display:block;width:100%}
 .autograph{position:fixed;z-index:5;pointer-events:none;top:max(4vh,env(safe-area-inset-top));left:3.4vw;width:126px;height:32px;overflow:hidden}
-.autograph img{width:100%;display:block}
-body:not(.night) .autograph img{filter:invert(1)}
+.autograph span{display:block;width:100%;height:100%}
+.autograph i{display:block;height:50%;position:relative;overflow:hidden}
+.autograph img{display:block;position:absolute;top:50%;transform:translateY(-50%);width:182%;max-width:none}
+.autograph i:first-child{width:87%}
+.autograph i:first-child img{width:209.195%}
+.autograph i+i img{left:-88%}
+body:not(.night) .autograph .white,.night .autograph .black{display:none}
 .aquatic .autograph{display:none}
 @media(max-width:760px){.autograph{width:100px;height:26px;top:max(22px,env(safe-area-inset-top))}}
 @media(max-width:435px){.ready .autograph{top:78px}}
@@ -58,10 +63,10 @@ body:not(.night) .autograph img{filter:invert(1)}
 <div id="sky" aria-hidden="true"></div>
 <div id="cover"><button id="enter" aria-label="Hiiii~ 欢迎来到李淇凡的个人网站，点击进入"><span><img src="personal-website-title-white.png" alt="Hiiii~ 欢迎来到李淇凡的个人网站"></span></button></div>
 <button id="leave" hidden>‹ 返回全景</button>
-<canvas></canvas><div class="autograph" aria-hidden="true"><img src="portfolio/assets/signature-white.png" alt=""></div><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
+<canvas></canvas><div class="autograph" aria-hidden="true"><span class="white"><i><img src="personal-website-title-white.png" alt=""></i><i><img src="personal-website-title-white.png" alt=""></i></span><span class="black"><i><img src="personal-website-title-black.png" alt=""></i><i><img src="personal-website-title-black.png" alt=""></i></span></div><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
 <footer><div id="contacts"></div><span id="guide"></span><span id="rotateHint">横屏看更完整</span></footer><div id="regions" role="group" aria-label="区域导航"></div>
 <div id="tip" hidden></div><dialog><button class="close" aria-label="关闭">×</button><section></section></dialog>
-<script src="content.js?v=2"></script><script type="module">const T=(()=>{/**
+<script src="content.js?v=3"></script><script type="module">const T=(()=>{/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT

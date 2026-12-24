@@ -23,7 +23,9 @@ body.portrait.ready:not(.aquatic) #regions{
 @media(max-width:350px){.portrait header nav button{padding-inline:10px}.portrait #rotateHint{font-size:10px}.portrait #contacts{font-size:11px}}
 
 </style>
-<body class="night"><style>
+<link rel="stylesheet" href="island.css">
+<body class="night">
+<style>
 body{background-attachment:fixed}
 body:before{background:radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533)}
 #sky{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;overflow:hidden}
@@ -41,16 +43,11 @@ body:not(.ready) #guide{animation:none}
 #enter{display:grid;place-items:center;width:100%;height:100%;color:#ede8df;padding:0;background:transparent;touch-action:manipulation}
 #enter span{display:block;width:min(84vw,78vh,730px);animation:appear 1.15s ease-out both;transition:opacity .46s}
 #enter span img{display:block;width:100%}
-.autograph{position:fixed;z-index:5;pointer-events:none;top:max(4vh,env(safe-area-inset-top));left:3.4vw;width:126px;height:32px;overflow:hidden}
-.autograph span{display:block;width:100%;height:100%}
-.autograph i{display:block;height:50%;position:relative;overflow:hidden}
-.autograph img{display:block;position:absolute;top:50%;transform:translateY(-50%);width:182%;max-width:none}
-.autograph i:first-child{width:87%}
-.autograph i:first-child img{width:209.195%}
-.autograph i+i img{left:-88%}
+.autograph{position:fixed;z-index:5;pointer-events:none;top:max(4vh,env(safe-area-inset-top));left:3.4vw;width:144px;height:37px;overflow:hidden}
+.autograph img{display:block;width:100%;height:100%;object-fit:contain;opacity:0}
 body:not(.night) .autograph .white,.night .autograph .black{display:none}
 .aquatic .autograph{display:none}
-@media(max-width:760px){.autograph{width:100px;height:26px;top:max(22px,env(safe-area-inset-top))}}
+@media(max-width:760px){.autograph{width:114px;height:29px;top:max(22px,env(safe-area-inset-top))}}
 @media(max-width:435px){.ready .autograph{top:78px}}
 @media(orientation:landscape){#enter span{width:min(74vw,137vh,730px)}}
 #enter:focus-visible{outline:none}
@@ -63,10 +60,11 @@ body:not(.night) .autograph .white,.night .autograph .black{display:none}
 <div id="sky" aria-hidden="true"></div>
 <div id="cover"><button id="enter" aria-label="Hiiii~ 欢迎来到李淇凡的个人网站，点击进入"><span><img src="personal-website-title-white.png" alt="Hiiii~ 欢迎来到李淇凡的个人网站"></span></button></div>
 <button id="leave" hidden>‹ 返回全景</button>
-<canvas></canvas><div class="autograph" aria-hidden="true"><span class="white"><i><img src="personal-website-title-white.png" alt=""></i><i><img src="personal-website-title-white.png" alt=""></i></span><span class="black"><i><img src="personal-website-title-black.png" alt=""></i><i><img src="personal-website-title-black.png" alt=""></i></span></div><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
+<canvas></canvas><div class="autograph" aria-hidden="true"><img class="white" src="personal-site-logo-white.png" alt=""><img class="black" src="personal-site-logo-black.png" alt=""></div><header><nav><button data-id="0">简介</button><button data-id="1">作品集</button><button data-id="2">文章</button><button data-id="5">联系</button></nav><button id="time">☀　傍晚</button></header>
 <footer><div id="contacts"></div><span id="guide"></span><span id="rotateHint">横屏看更完整</span></footer><div id="regions" role="group" aria-label="区域导航"></div>
 <div id="tip" hidden></div><dialog><button class="close" aria-label="关闭">×</button><section></section></dialog>
-<script src="content.js?v=3"></script><script type="module">const T=(()=>{/**
+<div id="reelbar" hidden><button id="wind">换胶卷 ↻</button><a id="reel-link" rel="noopener" target="_blank"></a><button id="stop" aria-label="退出海边放映厅">×</button></div>
+ <script src="content.js?v=island1"></script><script src="island.js"></script><script type="module">const T=(()=>{/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -561,7 +559,7 @@ function apron(){
   box(-4.52+j*.141,1.354,2.259,.043,.139,.036,red).rotation.z=-j*.28
   for(let k=0;k<2;k++)rod([-4.52+j*.215,1.623-k*.038,2.232],[-4.52+j*.361,1.635-k*.065,2.239],.009,0x744330)
  }
- for(let x of [-5.134,-3.86]){
+ catEnd=hits.length;for(let x of [-5.134,-3.86]){
   obj(geo.cup??=new T.CylinderGeometry(.195,.139,.325,12),red,x,1.214,2.154)
   for(let i=0;i<6;i++){
    let a=i*Math.PI/3
@@ -894,7 +892,7 @@ id=3;dx=-.92;dz=.92
 box(-4.57,.55,1.98,2,.91,.83,green);box(-4.57,.58,2.4,1.78,.54,.04,cream);box(-4.57,1,1.98,2.14,.12,.99,wood)
 for(let x of [-5.47,-3.66])box(x,1.62,1.69,.09,1.75,.1,wood)
 for(let i=0;i<11;i++)box(-5.57+i*.2,2.49,1.96,.204,.23,1.25,i%2?white:red).rotation.x=.25
-person(-4.52,.56,1.97,true)
+let catStart=hits.length,catEnd;person(-4.52,.56,1.97,true)
 let orange=0xf0a158
 for(let j of [-1,1]){
  let x=-4.52+j*.23
@@ -911,7 +909,7 @@ for(let i=0;i<9;i++)ball(.33*Math.sin(i*.29),.066*i,0,.084,.096,.086,i%3?white:o
 parent=S;dx=-.92;dz=.92
 id=6
 let lx=-5.99
-box(lx,1.02,2.26,.12,2.02,.12,green);box(lx,2.19,2.26,.43,.63,.43,glow);box(lx,1.88,2.26,.51,.11,.51,green);obj(new T.ConeGeometry(.47,.4,4),green,lx,2.69,2.26)
+box(lx,1.02,2.26,.12,2.02,.12,green);const switchLight=box(lx,2.19,2.26,.43,.63,.43,glow.clone());box(lx,1.88,2.26,.51,.11,.51,green);obj(new T.ConeGeometry(.47,.4,4),green,lx,2.69,2.26)
 id=4;dx=2;dz=3
 box(3.31,-.45,3.32,6.83,1.06,6.43,0xf1bd77,.35)
 box(5.39,-.45,.2,2.7,1.06,5.9,0xf1bd77,.32)
@@ -925,8 +923,8 @@ for(let [x,z,r] of [[.55,5.8,.29],[.91,6.2,.51],[1.38,6.4,.17],[2.88,5.39,.24],[
 for(let i=0;i<19;i++){ball(.3+rand()*6,.09,3+rand()*2.47,.083,.05,.117,i%2?white:0xf69470).rotation.y=rand()*3
  ball(4.85+Math.sin(i*.29)*.55+(i%2)*.16,.087,5.36-i*.165,.058,.014,.112,0xd99e62)}
 for(let [x,z] of [[.56,3],[1,3.36],[5.92,4.85],[3.5,2.42],[6.2,1.61]])for(let j=-3;j<=3;j++)ball(x+j*.043,.2,z+rand()*.18,.048,.14+rand()*.18,.047,0x889544).rotation.z=-j*.24
-box(5.17,1.53,2.1,2.61,1.79,.18,wood).rotation.y=-.68;box(5.09,1.53,2.2,2.4,1.57,.09,white).rotation.y=-.68
-for(let i of [-1,1])box(5.19+i*.81,.48,2.1+i*.66,.11,.96,.11,wood)
+id=9;box(5.17,1.53,2.1,2.61,1.79,.18,wood).rotation.y=-.68;box(5.09,1.53,2.2,2.4,1.57,.09,white).rotation.y=-.68
+id=4;for(let i of [-1,1])box(5.19+i*.81,.48,2.1+i*.66,.11,.96,.11,wood)
 for(let i=0;i<12;i++)box(.54+i*.18,.62,4.68,.183,.36,.11,i%2?cream:0xe35826).rotation.z=-.25
 for(let x of [.6,2.4,3,4.37])box(x,.49,4.68,.1,.94,.11,wood)
 box(3.69,.92,4.68,1.53,.72,.11,cream)
@@ -1044,29 +1042,50 @@ $('#enter').onclick=()=>{
 }
 
 function leave(){
+ $('#reelbar').hidden=true;document.body.classList.remove('projecting')
  active=-1;$('#leave').hidden=true;document.body.classList.remove('aquatic')
 }
 $('#leave').onclick=leave
-function list(k){let works=k===1,items=works?C.works:C.articles
-section.innerHTML=works?'<small>SCREEN 01</small><h2>作品集</h2><a class="action" style="margin:0 0 16px" href="./portfolio/">进入完整作品集 ↗</a><div class="grid"></div>':'<small>ROOFTOP</small><h2>天台文章</h2>'+(items.length?'':'<p>第一篇文章正在准备中。</p>')
-items.forEach((o,i)=>{let b=document.createElement('button');b.className=works?'poster':'action';if(works){b.style.backgroundColor=o.color;if(o.cover)b.style.backgroundImage='linear-gradient(#0001,#0009),url('+o.cover+')';b.innerHTML='<b>0'+(i+1)+'</b>'+o.title+'<span>'+o.type+'</span>'}else b.textContent=o.title
-b.onclick=()=>{section.innerHTML='<button>← 返回列表</button><h2>'+o.title+'</h2><p>'+(o.type||'')+'</p><p>'+(o.body||'作品详情筹备中。')+'</p>'+(o.url?'<a class="action" href="'+o.url+'" target="_blank" rel="noopener">查看原作 ↗</a>':'');section.querySelector('button').onclick=()=>list(k)};(works?$('.grid'):section).append(b)})}
-function show(k){if(k===6)return toggle();velocity=0;entered=performance.now();active=k;tip.hidden=true;keys={}
-let contact='<p>'+$('#contacts').innerHTML+'</p>'
+function roof(){
+ section.innerHTML='<small>ROOFTOP</small><h2>天台文章</h2>'
+ for(const post of C.articles){
+  let a=document.createElement('a')
+  a.href='read.html?post='+encodeURIComponent(post.slug)
+  a.className='article-link'
+  a.innerHTML=(post.cover?'<img src="'+post.cover+'" alt="">':'')+'<span><small>'+post.date+'</small><b>'+post.title+'</b>'+(post.subtitle||'')+'</span>→'
+  section.append(a)
+ }
+}
+function cinema(){
+ active=4;velocity=0;keys={};tip.hidden=true;$('#reelbar').hidden=false;document.body.classList.add('projecting')
+}
+function show(k){
+ if(k===6)return toggle()
+ if(k===1){location.assign(C.portfolio);return}
+ if(k===9){$('#reel-link').click();return}
+ if(k===10){island.advance();cinema();return}
+ if(k===4)return cinema()
+ if(active===4)leave()
+ velocity=0;entered=performance.now();active=k;tip.hidden=true;keys={}
+let contact='<div class="contact-links">'+$('#contacts').innerHTML+'</div>'
 if(k===8){
  document.body.classList.add('aquatic');$('#leave').hidden=false;aquarium.approach();return
 }
-if(k===1||k===2)list(k)
-else section.innerHTML=[
-'<small>BOX OFFICE</small><h2>'+C.chinese+'</h2><p>'+C.bio+'<br>'+C.home+'</p><b>'+C.tags.join(' / ')+'</b>'+C.experience.map(x=>'<p>'+x+'</p>').join('')+contact+(C.resume?'<a class="action" download href="'+C.resume+'">下载简历</a>':'<button disabled class="action">下载简历 · 待上传</button>'),'','',
-'<h2>'+C.quote+'</h2><p>'+C.status+'</p>','<p>等待施工</p>','<h2>联系李淇凡</h2>'+contact][k]
-D.showModal()}
+D.dataset.area=k
+ if(k===2)roof()
+ if(k===3)island.counter()
+ if(k===5)section.innerHTML='<h2>联系我</h2>'+contact
+ if(k===0){
+  section.innerHTML='<h2>'+C.chinese+'</h2><p class="bio"></p><h3>联系我</h3>'+contact+'<a class="action" download href="'+C.resume+'">下载简历</a>'
+  section.querySelector('.bio').textContent=C.profile.slice(C.chinese.length+1).split('\n\n联系我')[0]
+ }
+ D.showModal()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(+b.dataset.id))
-$('.close').onclick=()=>D.close();D.onpointerdown=e=>{if(e.target===D)D.close()};D.onclose=()=>active=-1
-onkeydown=e=>{if(!ready&&e.key==='Enter'&&!e.repeat){e.preventDefault();document.getElementById("enter").click();return}if(e.key==='Escape'){if(!ready)arrive();else if(active===8)leave()}
+$('.close').onclick=()=>D.close();D.onpointerdown=e=>{if(e.target===D){let b=D.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)D.close()}};D.onclose=()=>active=-1
+onkeydown=e=>{if(!ready&&e.key==='Enter'&&!e.repeat){e.preventDefault();document.getElementById("enter").click();return}if(e.key==='Escape'){if(!ready)arrive();else if(active===8||active===4)leave()}
 if(ready&&!D.open&&e.key.startsWith('Arrow')){keys[e.key]=1;goal=pos;e.preventDefault()}}
 onkeyup=e=>delete keys[e.key];onblur=()=>keys={}
-const ray=new T.Raycaster(),names=['前台 · 简介','放映厅 · 作品集','天台 · 文章','猫咪爆米花','海边放映厅','','切换时间','走到这里','轻触玻璃 · 和鲨鱼打招呼']
+const ray=new T.Raycaster(),names=['前台 · 简介','放映厅 · 作品集','天台 · 文章','猫咪爆米花','海边放映厅','','切换时间','走到这里','轻触玻璃 · 和鲨鱼打招呼','打开银幕上的网站 ↗','放映机 · 换胶卷']
 function pick(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);return ray.intersectObjects(hits,false)[0]}
 const pointers=new Map(),clamp=T.MathUtils.clamp
 let yaw=-.647,pitch=.545,scale=1,angle=yaw,elev=pitch,drag=false,velocity=0,stamp=0
@@ -1088,7 +1107,7 @@ function highlight(i){
  for(const [j,b] of [...regions.children].entries())b.setAttribute('aria-pressed',String(j===i))
 }
 function goArea(i){
- if(active===8)leave()
+ if(active===8||active===4)leave()
  let [,point,a,e,w]=areas[i]
  velocity=0;drift.set(0,0);yaw=a;pitch=e
  scale=point?w/(fit*aspect):1
@@ -1100,7 +1119,7 @@ function goArea(i){
 }
 areas.forEach(([title],i)=>{
  let b=document.createElement('button')
- b.textContent=title;b.onclick=()=>goArea(i);regions.append(b)
+ b.textContent=title;b.onclick=()=>{if(i===5)cinema();else goArea(i)};regions.append(b)
 })
 function mobileSize(){
  const enabled=aspect<1&&(mobile||matchMedia('(pointer:coarse)').matches)
@@ -1164,7 +1183,7 @@ function touchPick(e){
 
 
 function magnify(f){scale=clamp(scale*f,portrait?.155:.36,portrait?1.08:1.42)}
-canvas.onwheel=e=>{e.preventDefault();if(active===8)leave();magnify(Math.exp(clamp(e.deltaY*(e.deltaMode?16:1),-300,300)*.0012))}
+canvas.onwheel=e=>{e.preventDefault();if(active===8||active===4)leave();magnify(Math.exp(clamp(e.deltaY*(e.deltaMode?16:1),-300,300)*.0012))}
 canvas.onpointerdown=e=>{
  if(!ready||e.button!==0)return
  if(e.pointerType==='touch')e.preventDefault();canvas.setPointerCapture(e.pointerId);tip.hidden=true;drag=pointers.size>0;velocity=0
@@ -1181,7 +1200,7 @@ canvas.onpointermove=e=>{
  let u=e.clientX-old.clientX,v=e.clientY-old.clientY
  if(!drag&&Math.hypot(u,v)<6)return
  drag=true
- if(active===8)leave()
+ if(active===8||active===4)leave()
  if(portrait){
   if(region>=0)highlight(-1)
   if(pairing&&pointers.size<2)return
@@ -1198,15 +1217,19 @@ canvas.onpointerup=e=>{
  if(portrait&&e.timeStamp-panTime>85)drift.set(0,0)
  if(e.timeStamp-stamp>80)velocity=0
  if(drag)return
- let h=touchPick(e),k=h?.object.userData.id;if(active===8&&k!==8)return leave();if(k===7){let best=Infinity;for(let i=0;i<=100;i++){let [x,z]=path(i/100),d=Math.hypot(x-h.point.x,z-h.point.z);if(d<best){goal=i/100;best=d}}}else if(k>=0)show(k)}
+ let h=touchPick(e),k=h?.object.userData.id;if(active===8&&k!==8)return leave();if(active===4&&k!==10&&k!==9)return leave();if(k===7){let best=Infinity;for(let i=0;i<=100;i++){let [x,z]=path(i/100),d=Math.hypot(x-h.point.x,z-h.point.z);if(d<best){goal=i/100;best=d}}}else if(k>=0)show(k)}
 let mobile,aspect
 function size(){aspect=innerWidth/innerHeight;mobile=innerWidth<=760;mobileSize();R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(innerWidth,innerHeight);$('#guide').textContent=portrait?'单指旋转，双指平移或缩放':mobile?'拖动旋转，双指缩放，轻触探索':'拖动旋转，滚轮缩放，点击探索'}
 onresize=size;size()
 const focus=[[-4.5,2,-1.85],[0,2,-1.5],[-2.6,5,-3],[-5.42,1.4,2.92],[6,1,6],[-4.5,2,-1.85],null,null,[-2,2.54,-4.345]],center=new T.Vector3(0,1.5,1),target=center.clone()
+const catParts=hits.slice(catStart,catEnd)
+const island=window.installIsland({T,S,C,hits,catParts,switchLight,lamps,glow,flare,section,boxGeo:RoundedBoxGeometry})
+$('#stop').onclick=leave
+$('#wind').onclick=()=>island.advance()
 // Static repeated meshes share a draw call. Keep individual meshes for picking.
 const batches=new Map()
 for(let m of hits){
- if(waves.includes(m)||m.userData.id===8)continue
+ if(waves.includes(m)||catParts.includes(m)||m.userData.id>=8)continue
  let key=m.geometry.uuid+m.material.uuid
  if(!batches.has(key))batches.set(key,[])
  batches.get(key).push(m)
@@ -1225,7 +1248,7 @@ if(!ready&&!flying&&last!==start){
  last=now;requestAnimationFrame(frame);return
 }
 let dt=Math.min(.12,(now-last)/1000);last=now
-let dir=(keys.ArrowRight||keys.ArrowUp||0)-(keys.ArrowLeft||keys.ArrowDown||0)
+island.tick(now,dt,night);let dir=(keys.ArrowRight||keys.ArrowUp||0)-(keys.ArrowLeft||keys.ArrowDown||0)
 if(dir)goal=T.MathUtils.clamp(pos+dir*.1,0,1)
 let delta=T.MathUtils.clamp(goal-pos,-dt*.098,dt*.098);pos+=delta
 let [x,z]=path(pos),v=curve.getTangentAt(pos);visitor.position.set(x,.17,z);foot.position.set(x,.159,z);visitorLight.position.set(x-.61,1.79,z+1.31);tide.value=now*.001
@@ -1240,10 +1263,11 @@ if(!pointers.size&&active<0){yaw+=velocity*dt;velocity*=Math.exp(-dt*8)}
 let tour=active===2?clamp((now-entered-580)/1150,0,1):1
 tour=tour*tour*(3-2*tour)
 let full=portrait?fit:Math.max(19.9,26.6/aspect),zoom=active<0?full*scale:(mobile?10/aspect:Math.max(8,14/aspect))*(1+.2*(1-tour)),ease=1-Math.exp(-dt*6)
+if(active===4)zoom=Math.max(4.7,5.55/aspect)
 if(active===8)zoom=Math.max(4.6,8.86/aspect)
-let aim=active<0?yaw:active===8?Math.PI:-.647-(1-tour)*.72
+let aim=active===4?-1.14:active<0?yaw:active===8?Math.PI:-.647-(1-tour)*.72
 angle+=Math.atan2(Math.sin(aim-angle),Math.cos(aim-angle))*(1-Math.exp(-dt*(active<0?15:6)))
-elev+=((active<0?pitch:active===8?.035:.545)-elev)*ease
+elev+=((active<0?pitch:active===4?.28:active===8?.035:.545)-elev)*ease
 let tracking=portrait&&active<0&&pairing&&pointers.size>1
 span=tracking?zoom:span?span+(zoom-span)*ease:full
 let u=flying?clamp((now-launch)/3250,0,1):ready?1:0
@@ -1252,7 +1276,8 @@ let far=1-u*u*u*(10+u*(6*u-15))
 let height=span*Math.exp(2.13*far)
 target.set(...(focus[active]||[0,1.14,1]))
 if(active===2)target.lerp(new T.Vector3(-7.15,2.2+tour*2.4,.1-tour*4),1-tour)
-if(active>=0&&active!==8){if(mobile)target.y-=height*.215;else target.addScaledVector(new T.Vector3(Math.cos(angle),0,-Math.sin(angle)),Math.min(2.45,height*aspect*.163))}
+if(active===4)target.set(6.47,1.18,6.07)
+if(active>=0&&active!==8&&active!==4){if(mobile)target.y-=height*.215;else target.addScaledVector(new T.Vector3(Math.cos(angle),0,-Math.sin(angle)),Math.min(2.45,height*aspect*.163))}
 if(portrait&&active<0){
  if(!pointers.size&&region<0){
   pan.addScaledVector(drift,dt);drift.multiplyScalar(Math.exp(-dt*10));limitPan()
@@ -1266,6 +1291,7 @@ foot.visible=visitor.visible=!(active===8&&z<-4.3)
 const az=angle+.45*far,tilt=elev-.23*far
 cam.position.set(Math.sin(az)*Math.cos(tilt),Math.sin(tilt),Math.cos(az)*Math.cos(tilt)).multiplyScalar(42+far*32).add(center);cam.lookAt(center)
 Object.assign(cam,{left:-height*aspect/2,right:height*aspect/2,top:height/2,bottom:-height/2});cam.updateProjectionMatrix();aquarium.draw(dt,az,tilt,night,active===8||scale<.68);R.render(S,cam);requestAnimationFrame(frame)}
+if(location.hash==='#roof'){arrive();show(2);history.replaceState(null,'',location.pathname)}
 requestAnimationFrame(frame)
 
 

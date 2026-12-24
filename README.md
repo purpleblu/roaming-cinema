@@ -1,36 +1,35 @@
-# 漫游电影院
+# 李淇凡的个人网站
 
-李淇凡（nanami）的个人网站。一座漂浮在夜空中的海边电影院，把个人简介、作品集和文章分布在不同的三维场景中。沿着小路走到背面，可以发现藏在影院墙后的水族馆。
+[个人主页](https://purpleblu.github.io/roaming-cinema/) · [作品集](https://purpleblu.github.io/roaming-cinema/portfolio/) · [天台文章](https://purpleblu.github.io/roaming-cinema/#roof)
 
-## 本地运行
+## 预览
 
-下载仓库并解压，保留文件的相对位置。用支持 WebGL 2 的 Chrome 或 Edge 打开根目录的 `index.html`。打开封面后点击或轻触任意位置即可入场。发布版可以离线运行，无需安装依赖、配置密钥或启动数据库。
-
-如需通过 HTTP 预览，已安装 Python 3 的用户可以在仓库根目录运行以下命令。
+在此目录运行本地静态服务器，使用支持 WebGL 2 的浏览器打开 [本地预览](http://127.0.0.1:8000/)。网页会读取胶卷图片和 Markdown 文章，建议通过 HTTP 访问。
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-浏览器打开 [本地预览](http://127.0.0.1:8000/)，使用完毕后回到终端按 Ctrl+C 结束服务。
+## 维护
 
-## 怎样探索
+编辑根目录的 `content.js`。作品集的数据仍在 `portfolio/content.js` 中。
 
-- 在电脑上拖动旋转、滚轮缩放。方向键或点击小路可以移动访客。
-- 在手机上单指旋转、双指缩放，轻触场景即可进入。
-- 前台展示简介，放映厅陈列项目，天台提供文章入口。右上角菜单也可直达。
-- 点路灯切换夜晚与傍晚，点猫咪查看近况。转到背面点击玻璃，鲨鱼会游近。海边室外放映厅暂未开放。
+- `profile` 是前台正文。联系链接使用 `phone` 和 `email`。放映厅读取 `portfolio` 地址。保留了旧的 `works` 条目。
+- 海边放映厅读取 `reels`。把清晰的静态首页截图放入 reels 文件夹，建议 1440 × 936。按已有格式添加一条 name、image、url 即可。点击放映机换卷，点击银幕打开对应网站。
+- 天台读取 `articles`。把 UTF-8 编码的 Markdown 和文中配图放到 articles 目录，文件名为 slug 加 .md。追加一条 slug、title、subtitle、date 和可选的 cover。阅读器支持首行标题、空行分段、独立图片行、分隔线和二级小标题。示例见《一切如你所见》。阅读页地址为 read.html?post=加上文章的 slug。
+- 点击猫摊查看留言，点摊旁路灯切换昼夜。背面的玻璃水族馆和步道漫游仍可用。
 
-## 技术与文件
+## 接入公开留言
 
-| 文件 | 用途 |
-| --- | --- |
-| `index.html` | HTML、CSS、原生 JavaScript 和内嵌的 Three.js r169。使用 WebGL 2、正交相机、实例化几何、GLSL 着色器和离屏渲染实现岛屿与水族馆 |
-| `content.js` | 个人资料、联系方式、项目、文章和近况 |
-| `THREE-LICENSE.txt` | Three.js 的 MIT 许可声明 |
+未配置时，留言只写入当前浏览器的本地存储。不会自动上传这些试写内容。公开模式会展示所有访客提交的昵称和留言，部署前请考虑是否需要额外的垃圾留言防护。
 
-这是可直接部署的静态发布版。四个项目目前是占位海报，文章和简历入口预留。修改内容时编辑 `content.js` 中对应字段并保存为 UTF-8。只填写自己信任的内容。图片或简历请一并上传，使用相对路径，例如 `./resume.pdf`。
+1. 在预定的 Supabase 项目中确认 public.popcorn 表名未被其他功能占用。打开 SQL Editor 运行根目录的 `popcorn.sql`，确认 Data API 可访问 public 架构。
+2. 在根目录 `content.js` 的 `guestbook` 填项目 URL 和 publishableKey，使用 sb_publishable_ 开头的可公开密钥。私密密钥和 service_role 不得放进网页或提交到仓库。
+3. 将更新的文件提交到 main 分支，等 Pages 发布。可以在两个浏览器间测试新留言，在 Supabase Table Editor 的 popcorn 表中删除测试内容。访客刷新页面或重开猫摊即可看到更新。
+
+[Supabase 数据权限说明](https://supabase.com/docs/guides/api/securing-your-api)
 
 ## 发布
 
-仓库使用 GitHub Pages 的分支发布方式。进入 **Settings → Pages**，在 **Source** 选择 **Deploy from a branch**，选择 `main` 分支及 `/ (root)`，保存。以后提交到该发布分支会触发重新发布。
+GitHub Pages 从 main 根目录发布。保留 .nojekyll、portfolio、THREE-LICENSE.txt 及素材目录。
+

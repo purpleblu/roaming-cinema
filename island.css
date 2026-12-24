@@ -1,0 +1,34 @@
+dialog section{overflow-wrap:anywhere}
+dialog section h2{margin-top:12px}
+dialog section h3{font-size:15px;margin-bottom:6px}
+dialog section .bio{font-size:14px;line-height:1.78;white-space:pre-line}
+.contact-links a{display:block;width:fit-content;max-width:100%;padding:4px 0;line-height:1.4}
+.article-link{display:flex;gap:14px;align-items:center;border-top:1px solid #d2af85;padding:18px 0 0;font-family:Georgia,serif}
+.article-link img{width:24%;border-radius:4px}
+.article-link span{font-size:13px;color:#775646;flex:1}
+.article-link b{display:block;font:700 18px/1.7 system-ui;color:#602e1b}
+.article-link small{letter-spacing:1px}
+#corn input,#corn textarea{display:block;width:100%;padding:11px 13px;border:1px solid #d5b786;border-radius:12px;background:#fffaf0;color:#532d21;font:16px/1.5 system-ui;margin:9px 0;resize:vertical}
+#corn .submit{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#corn .action{margin:0;padding:9px 13px}
+#tally,#feedback{font-size:12px;color:#815438}
+#feed{font-size:14px;border-top:1px solid #d5b786;padding-top:14px}
+#feed b{color:#8e3126}
+#feed p{margin:4px 0 16px}
+#reelbar:not([hidden]){display:flex;position:fixed;z-index:6;bottom:10vh;left:50%;transform:translateX(-50%);background:#fff4dcf5;border-radius:28px;color:#602e1b;min-height:50px;max-width:95vw;align-items:center;padding:5px;font-size:14px;white-space:nowrap}
+#reelbar button,#reelbar a{padding:10px 13px;font-weight:600}
+#reelbar #wind{border-radius:24px;color:#fff0cf;background:#972f25}
+#reelbar #stop{font-size:22px;line-height:1;padding:8px 12px}
+.projecting #guide,.projecting footer{visibility:hidden}
+@media(max-width:760px){
+ #reelbar:not([hidden]){bottom:max(16vh,104px);font-size:13px}
+ #reelbar button,#reelbar a{padding:10px}
+ dialog[data-area="0"]{max-height:76dvh}
+ dialog[data-area="3"]{max-height:53dvh}
+}
+@media(max-height:480px){#reelbar:not([hidden]){bottom:3vh}}
+
+
+body .autograph canvas{display:block;position:static;width:100%;height:100%;opacity:1!important;animation:none!important;pointer-events:none}
+body .autograph canvas.white{filter:drop-shadow(0 1px 2px #10182088)}
+body .autograph canvas.black{filter:drop-shadow(0 1px 2px #ffe6bcaa)}

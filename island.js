@@ -112,16 +112,16 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
    m.castShadow=true;m.receiveShadow=true;parent.add(m);return m
  }
  function loungeChair(x,color){
-   const chair=new T.Group();chair.position.set(x,sandY,1.7);beach.add(chair)
+   const chair=new T.Group();chair.position.set(x,sandY,1.45);beach.add(chair)
    beachPart(chair,new boxGeo(.58,.07,1.0,1,.03),color,0,.3,0,-.08)
    beachPart(chair,new boxGeo(.58,.78,.07,1,.03),color,0,.62,.48,-.62)
    beachPart(chair,new boxGeo(.5,.06,.34,1,.025),0xfff3d6,0,.36,-.28,-.08)
    for(const sx of [-.24,.24])for(const sz of [-.4,.4])
      beachPart(chair,new boxGeo(.06,.3,.06,1,.02),0x873e24,sx,.15,sz)
  }
- loungeChair(-1.18,0x2a9d8f)
- loungeChair(1.18,0xe76f51)
- const umbrella=new T.Group();umbrella.position.set(1.85,sandY,2.35);umbrella.rotation.z=.1;beach.add(umbrella)
+ loungeChair(-.98,0x2a9d8f)
+ loungeChair(.98,0xe76f51)
+ const umbrella=new T.Group();umbrella.position.set(-1.62,sandY,2.05);umbrella.rotation.z=.1;beach.add(umbrella)
  beachPart(umbrella,new T.CylinderGeometry(.03,.03,1.95,8),0x873e24,0,.97,0)
  beachPart(umbrella,new T.ConeGeometry(.88,.36,8),0xf4a261,0,2.02,0)
  beachPart(umbrella,new T.SphereGeometry(.06,8,6),0xb4402a,0,2.24,0)

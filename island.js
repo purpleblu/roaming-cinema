@@ -47,18 +47,6 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  beach.position.set(7.09,1.53,5.2)
  beach.rotation.y=-.68
  S.add(beach)
- const sign=document.createElement('canvas')
- sign.width=512;sign.height=232
- const lettering=sign.getContext('2d')
- lettering.fillStyle='#ffdb91';lettering.fillRect(0,0,512,232)
- lettering.strokeStyle=lettering.fillStyle='#973f29';lettering.lineWidth=7
- lettering.strokeRect(12,12,488,208)
- lettering.textAlign='center';lettering.font='bold 70px Georgia'
- lettering.fillText('CINEMA',256,107)
- lettering.font='bold 45px Georgia';lettering.fillText('★   ★   ★',256,173)
- const boardMap=new T.CanvasTexture(sign);boardMap.colorSpace=T.SRGBColorSpace
- const board=new T.Mesh(new T.PlaneGeometry(1.42,.63),new T.MeshBasicMaterial({map:boardMap}))
- board.position.set(5.69,.92,7.743);S.add(board)
  const loader=new T.TextureLoader()
  const rolls=C.reels.map(item=>{
    const map=loader.load(item.image)

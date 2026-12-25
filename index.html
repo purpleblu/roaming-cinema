@@ -548,10 +548,20 @@ function archSeat(x,z){
  shade(x,.973,z,.71,.55,.65)
 }
 function apron(){
- // Contrasting bib, piping and pockets, unobstructed by the canopy bulbs.
- box(-4.52,1.23,2.222,.413,.339,.059,0xffedc3,.026)
- box(-4.52,1.101,2.259,.438,.044,.023,0xc34727,.011)
- box(-4.52,1.205,2.264,.172,.107,.025,0xf39749,.012)
+ // Shop uniform: long green apron over a white tee, white visor, striped sleeves.
+ box(-4.52,1.14,2.222,.47,.62,.059,0x0a8a4a,.026)
+ box(-4.52,1.02,2.259,.3,.2,.023,0x07703c,.011)
+ box(-4.52,1.34,2.264,.2,.09,.025,0xf7f3e8,.012)
+ box(-4.52,1.34,2.278,.13,.045,.012,0xc34727,.006)
+ for(let j of [-1,1]){
+  box(-4.52+j*.16,1.47,2.21,.07,.18,.04,0x0a8a4a).rotation.z=j*.18
+  // Black-and-white striped long sleeve from shoulder to paw.
+  box(-4.52+j*.35,1.28,2.16,.15,.42,.17,0xf7f3e8,.05).rotation.z=j*.42
+  for(let k=0;k<3;k++)box(-4.52+j*(.315+k*.035),1.38-k*.13,2.245,.16,.045,.02,dark).rotation.z=j*.42
+ }
+ // White visor cap between the ears, brim over the forehead.
+ ball(-4.52,1.9,2.08,.39,.13,.34,0xffffff)
+ box(-4.52,1.865,2.42,.58,.04,.32,0xffffff,.018).rotation.x=.14
  for(let j of [-1,1]){
   ball(-4.52+j*.137,1.678,2.29,.046,.057,.036,0x201b26)
   ball(-4.532+j*.137,1.694,2.322,.011,.013,.008,white)
@@ -868,7 +878,7 @@ print(-5.26,2.97,-3.8,0);print(-4.02,2.97,-3.8,1)
 box(-4.6,.99,-.69,2.16,.07,2.23,red);box(-4.69,1.38,-2.19,2.31,.87,.69,red,.17);box(-4.69,1.43,-2.19,2.34,.43,.71,cream,.13);box(-4.69,1.87,-2.19,2.46,.15,.81,wood)
 box(-3.44,1.25,-.77,.74,.58,1.59,green,.22);box(-3.18,1.55,-.77,.26,.74,1.59,green,.12)
 function person(x,y,z,cat=false){
-ball(x,y+.63,z,.3,.41,.23,cat?green:red);ball(x,y+1.12,z,.37,.36,.33,cat?white:0xffbd89)
+ball(x,y+.63,z,.34,.43,.25,cat?0xf7f3e8:red);ball(x,y+1.12,z,.37,.36,.33,cat?white:0xffbd89)
 for(let j of [-1,1]){ball(x+j*.137,y+1.11,z+.306,.032,.05,.03,dark);if(cat)obj(new T.ConeGeometry(.14,.29,6),white,x+j*.23,y+1.41,z)}
 if(!cat)ball(x,y+1.29,z-.06,.4,.27,.36,dark)}
 person(-4.32,1.16,-2.7)
@@ -996,17 +1006,29 @@ foot.rotation.x=-Math.PI/2;S.add(foot)
 function pivot(base,x,y,z){let g=new T.Group();g.position.set(x,y,z);base.add(g);return g}
 const visitor=pivot(S,0,0,0),body=pivot(visitor,0,.52,0),head=pivot(body,0,.63,0),feet=[],arms=[],blue=0x5389b2
 parent=body
-box(0,.22,0,.52,.54,.39,blue,.12);box(0,.22,.197,.21,.49,.035,white)
-box(0,.463,0,.58,.135,.46,0xaf3825,.066);box(.13,.332,.237,.11,.28,.067,0xaf3825).rotation.z=.23
+// Oversized blue graffiti T-shirt with spray-paint patches.
+box(0,.2,0,.66,.6,.45,0x4a7fb5,.13)
+box(-.1,.24,.232,.34,.2,.03,0x7b3fa0,.02).rotation.z=-.18
+box(.14,.08,.232,.26,.16,.03,0xd94f8a,.02).rotation.z=.24
+box(-.18,.02,.232,.18,.12,.03,0x35b6c9,.02).rotation.z=.5
+box(.05,.38,.232,.2,.07,.03,0xf2f2f2,.015).rotation.z=-.3
+box(0,.5,0,.3,.09,.3,0xf7f3e8,.04);ball(0,.44,.2,.045,.055,.03,dark)
+// Little blue plush charm hanging at the waist.
+ball(-.3,-.08,.2,.075,.09,.06,0x2a9fd8);ball(-.36,-.17,.2,.045,.07,.045,0x2a9fd8);ball(-.24,-.17,.2,.045,.07,.045,0x2a9fd8)
 parent=head
-ball(0,0,0,.36,.355,.338,0xffbd89);ball(0,.126,-.055,.4,.29,.36,dark)
-ball(0,.246,0,.399,.219,.369,0x234376);box(0,.225,.271,.66,.065,.35,0x234376)
+ball(0,0,0,.36,.355,.338,0xffbd89);ball(0,.1,-.07,.4,.3,.36,0xa85a2c)
+ball(0,.27,-.02,.42,.25,.39,0x1b7fc1);ball(0,.17,0,.43,.11,.4,0x2a9fd8)
+for(let [sx,sy,sz] of [[-.2,.34,.3],[.05,.42,.26],[.24,.3,.29],[-.05,.24,.38],[.3,.42,.12]])
+ box(sx,sy,sz,.09,.09,.03,0xffffff,.01).rotation.z=.78
 for(let i of [-1,1]){
  parent=head;ball(i*.13,-.04,.31,.033,.052,.027,dark)
- parent=pivot(visitor,i*.132,.54,0);feet.push(parent)
- box(0,-.207,0,.225,.425,.245,0x34343e);box(0,-.46,.048,.24,.154,.352,0xfff7e6,.067)
- parent=pivot(body,i*.31,.38,0);arms.push(parent)
- box(0,-.158,0,.157,.369,.205,blue,.074);ball(0,-.36,0,.082,.102,.094,0xffbd89)
+ parent=pivot(visitor,i*.145,.54,0);feet.push(parent)
+ box(0,-.2,0,.28,.44,.3,0x4a6b3a,.09)
+ box(.02,-.12,.155,.16,.18,.03,i<0?0xd94f8a:0x35b6c9,.02).rotation.z=i*.3
+ box(-.03,-.32,.155,.13,.12,.03,i<0?0xf2c230:0xf2f2f2,.02).rotation.z=-i*.4
+ box(0,-.455,.05,.25,.15,.36,0xc1272d,.06);box(0,-.525,.05,.26,.045,.37,0xfff7e6,.02)
+ parent=pivot(body,i*.36,.38,0);arms.push(parent)
+ box(0,-.12,0,.2,.26,.24,0x4a7fb5,.08);box(0,-.32,0,.15,.22,.18,0x3a3a42,.06);ball(0,-.46,0,.082,.102,.094,0xffbd89)
 }
 parent=S
 let pos=.291,goal=pos,keys={},night=false

@@ -123,9 +123,9 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
    const chair=new T.Group();chair.position.set(x,sandY,1.62);chair.rotation.y=x<0?.1:-.1;beach.add(chair)
    const canvas=new T.MeshStandardMaterial({map:stripeTexture(stripe),roughness:.85})
    // Striped canvas seat and reclined back, facing the screen (-z).
-   beachPart(chair,new boxGeo(.6,.06,1.02,1,.025),canvas,0,.34,-.02,-.07)
-   beachPart(chair,new boxGeo(.6,.82,.06,1,.025),canvas,0,.68,.5,-.58)
-   beachPart(chair,new boxGeo(.44,.13,.3,1,.05),0xfff3d6,0,.47,-.34,-.07) // cushion
+   beachPart(chair,new boxGeo(.6,.06,1.02,1,.025),canvas,0,.34,-.02,.07)
+   beachPart(chair,new boxGeo(.6,.82,.06,1,.025),canvas,0,.68,.62,.58) // backrest reclines away from screen (+z)
+   beachPart(chair,new boxGeo(.44,.13,.3,1,.05),0xfff3d6,0,.46,.3,.35) // head cushion at backrest base
    // Wooden frame: side rails, armrests and legs.
    for(const sx of [-.33,.33]){
      beachPart(chair,new boxGeo(.06,.07,1.1,1,.02),wood,sx,.3,0)
@@ -133,7 +133,7 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
      beachPart(chair,new boxGeo(.055,.26,.055,1,.02),wood,sx,.43,-.18)
      beachPart(chair,new boxGeo(.06,.34,.06,1,.02),wood,sx,.16,-.44,.12)
      beachPart(chair,new boxGeo(.06,.34,.06,1,.02),wood,sx,.16,.44,-.12)
-     beachPart(chair,new boxGeo(.055,.85,.055,1,.02),wood,sx,.66,.53,-.58)
+     beachPart(chair,new boxGeo(.055,.85,.055,1,.02),wood,sx,.66,.65,.58)
    }
  }
  loungeChair(-1.06,'#e76f51') // cream / coral

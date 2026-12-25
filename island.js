@@ -71,8 +71,8 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  screen.position.z=.06;screen.userData.id=9;beach.add(screen);hits.push(screen)
  // A twin-reel projector sits on a small wooden stand.
  const projector=new T.Group()
- projector.position.set(1.52,-.48,2.45)
- projector.rotation.y=Math.atan2(1.52,2.45)
+ // Centered on the screen axis at lens height, so the beam hits squarely.
+ projector.position.set(0,0,2.45)
  beach.add(projector)
  const enamel=0x194b48,trim=0xf9bf65,iron=0x302833,paint=0xb4402a
  function part(g,color,x,y,z,axis,angle){
@@ -84,7 +84,7 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  function box(x,y,z,w,h,d,c){return part(new boxGeo(w,h,d,1,Math.min(.035,w*.33,h*.33,d*.33)),c,x,y,z)}
  function wheel(x,y,z,r,h,c,axis='z'){return part(new T.CylinderGeometry(r,r,h,24),c,x,y,z,axis,Math.PI/2)}
  box(0,-.31,0,.77,.1,.93,0x873e24)
- for(const x of [-.28,.28])for(const z of [-.32,.32])box(x,-.645,z,.087,.70,.09,enamel)
+ for(const x of [-.28,.28])for(const z of [-.32,.32])box(x,-.885,z,.087,1.18,.09,enamel)
  box(0,-.04,0,.54,.45,.7,enamel)
  box(0,-.225,0,.58,.08,.723,trim)
  box(0,.135,0,.55,.086,.703,paint)
@@ -107,7 +107,7 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  const beamGeo=new T.BufferGeometry(),xyz=[],alpha=[]
  const corners=[[-1.15,-.74],[1.15,-.74],[1.15,.74],[-1.15,.74]]
  for(let j=0;j<4;j++){
-   xyz.push(1.197,-.48,1.93,...corners[j],.07,...corners[(j+1)%4],.07)
+   xyz.push(0,0,1.84,...corners[j],.07,...corners[(j+1)%4],.07)
    alpha.push(.29,.02,.02)
  }
  beamGeo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
@@ -116,6 +116,27 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
   uniforms:{strength:{value:1}},vertexShader:'attribute float a;varying float v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'varying float v;uniform float strength;void main(){gl_FragColor=vec4(1.,.87,.52,v*strength);}'})
  beach.add(new T.Mesh(beamGeo,beam))
+ // Two lounge chairs flank the projector, facing the screen, with an umbrella.
+ const sandY=-1.475
+ function beachPart(parent,g,color,x,y,z,rx=0,rz=0){
+   const m=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.75}))
+   m.position.set(x,y,z);m.rotation.x=rx;m.rotation.z=rz
+   m.castShadow=true;m.receiveShadow=true;parent.add(m);return m
+ }
+ function loungeChair(x,color){
+   const chair=new T.Group();chair.position.set(x,sandY,1.7);beach.add(chair)
+   beachPart(chair,new boxGeo(.58,.07,1.0,1,.03),color,0,.3,0,-.08)
+   beachPart(chair,new boxGeo(.58,.78,.07,1,.03),color,0,.62,.48,-.62)
+   beachPart(chair,new boxGeo(.5,.06,.34,1,.025),0xfff3d6,0,.36,-.28,-.08)
+   for(const sx of [-.24,.24])for(const sz of [-.4,.4])
+     beachPart(chair,new boxGeo(.06,.3,.06,1,.02),0x873e24,sx,.15,sz)
+ }
+ loungeChair(-1.18,0x2a9d8f)
+ loungeChair(1.18,0xe76f51)
+ const umbrella=new T.Group();umbrella.position.set(1.85,sandY,2.35);umbrella.rotation.z=.1;beach.add(umbrella)
+ beachPart(umbrella,new T.CylinderGeometry(.03,.03,1.95,8),0x873e24,0,.97,0)
+ beachPart(umbrella,new T.ConeGeometry(.88,.36,8),0xf4a261,0,2.02,0)
+ beachPart(umbrella,new T.SphereGeometry(.06,8,6),0xb4402a,0,2.24,0)
  let index=0,spool=0
  function select(){
    image.map=rolls[index];image.needsUpdate=true

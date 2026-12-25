@@ -878,9 +878,14 @@ print(-5.26,2.97,-3.8,0);print(-4.02,2.97,-3.8,1)
 box(-4.6,.99,-.69,2.16,.07,2.23,red);box(-4.69,1.38,-2.19,2.31,.87,.69,red,.17);box(-4.69,1.43,-2.19,2.34,.43,.71,cream,.13);box(-4.69,1.87,-2.19,2.46,.15,.81,wood)
 box(-3.44,1.25,-.77,.74,.58,1.59,green,.22);box(-3.18,1.55,-.77,.26,.74,1.59,green,.12)
 function person(x,y,z,cat=false){
-ball(x,y+.63,z,.34,.43,.25,cat?0xf7f3e8:red);ball(x,y+1.12,z,.37,.36,.33,cat?white:0xffbd89)
-for(let j of [-1,1]){ball(x+j*.137,y+1.11,z+.306,.032,.05,.03,dark);if(cat)obj(new T.ConeGeometry(.14,.29,6),white,x+j*.23,y+1.41,z)}
-if(!cat)ball(x,y+1.29,z-.06,.4,.27,.36,dark)}
+if(cat){ball(x,y+.63,z,.34,.43,.25,0xf7f3e8);ball(x,y+1.12,z,.37,.36,.33,white)
+for(let j of [-1,1]){ball(x+j*.137,y+1.11,z+.306,.032,.05,.03,dark);obj(new T.ConeGeometry(.14,.29,6),white,x+j*.23,y+1.41,z)}return}
+// Front desk: brown flat cap, beige shirt brown pockets, neck scarf, denim wrap apron, wide jeans.
+ball(x,y+.63,z,.36,.45,.27,0xd9c39a);ball(x,y+1.12,z,.37,.36,.33,0xffbd89)
+for(let j of [-1,1]){ball(x+j*.137,y+1.11,z+.306,.032,.05,.03,dark);box(x+j*.17,y+.72,z+.26,.2,.24,.04,0x8a5a33,.03);box(x+j*.42,y+.58,z,.16,.5,.2,0xd9c39a,.07);ball(x+j*.42,y+.3,z+.02,.08,.09,.09,0xffbd89);box(x+j*.18,y+.02,z+.05,.3,.55,.3,0x2e4a7a,.08)}
+ball(x,y+1.3,z-.07,.4,.28,.36,0x3a2a22);ball(x,y+1.42,z+.02,.42,.16,.4,0x6b4a35);box(x,y+1.36,z+.38,.5,.06,.28,0x6b4a35,.03)
+box(x,y+.95,z+.24,.34,.18,.06,0x7a3b2e,.04).rotation.z=.15;box(x+.08,y+.82,z+.26,.14,.28,.05,0x7a3b2e,.03).rotation.z=-.3
+box(x,y+.28,z+.2,.62,.72,.08,0x3f6ea5,.04);box(x,y+.6,z+.22,.64,.1,.09,0x355e8c,.02)}
 person(-4.32,1.16,-2.7)
 box(-2.31,.85,1.15,1.72,1.66,.34,cream,.15);box(-2.31,.8,1.36,1.39,1.52,.12,green)
 for(let x of [-2.62,-2])box(x,1.1,1.44,.49,.65,.06,glow)
@@ -1006,37 +1011,28 @@ foot.rotation.x=-Math.PI/2;S.add(foot)
 function pivot(base,x,y,z){let g=new T.Group();g.position.set(x,y,z);base.add(g);return g}
 const visitor=pivot(S,0,0,0),body=pivot(visitor,0,.52,0),head=pivot(body,0,.63,0),feet=[],arms=[],blue=0x5389b2
 parent=body
-// Oversized yellow jacket over a black inner shirt.
-box(0,.2,0,.68,.62,.46,0xf6c945,.14)
-box(0,.18,.235,.3,.52,.03,0x23222b,.02)
-box(-.17,.2,.238,.035,.54,.03,0x23222b,.01);box(.17,.2,.238,.035,.54,.03,0x23222b,.01)
-box(0,.52,0,.36,.1,.34,0x23222b,.04);box(0,.55,0,.38,.035,.36,0xffffff,.015)
-box(-.24,-.02,.235,.16,.05,.03,0x23222b,.01).rotation.z=.5
+// Pastel striped oversized shirt, headphones, purple cargo pants.
+box(0,.2,0,.7,.64,.47,0xb9a7e6,.15)
+for(let i=-3;i<=3;i++)box(i*.09,.2,.24,.045,.6,.03,i%2?0xf6c6e3:0xd8f0c0,.01)
+box(.18,.34,.26,.16,.16,.03,0xffffff,.02);box(.18,.34,.285,.1,.1,.02,0x6b4fa1,.01).rotation.z=.78
+box(0,.5,.18,.4,.14,.22,0xffffff,.06)
+for(let i of [-1,1]){ball(i*.3,.42,.12,.11,.15,.13,0xffffff);ball(i*.3,.42,.24,.06,.08,.03,0x8a6fd1)}
 parent=head
 ball(0,0,0,.36,.355,.338,0xffc79b)
-// Fluffy white hair with red streaks.
-ball(0,.22,-.04,.42,.3,.4,0xf8f3e9)
-for(let [hx,hy,hz,hr] of [[-.3,.28,.12,.2],[.3,.3,.1,.21],[-.38,.08,-.05,.18],[.38,.1,-.04,.18],[0,.42,.05,.24],[-.18,.4,-.16,.2],[.2,.38,-.18,.2]])
- ball(hx,hy,hz,hr,hr*.85,hr,0xf8f3e9)
-for(let [hx,hy,hz] of [[.3,.34,.24],[-.34,.2,.2],[.12,.5,.16],[-.1,.46,.22]])
- ball(hx,hy,hz,.09,.13,.07,0xd93a2b)
-ball(-.24,-.12,.3,.09,.055,.03,0xf49ac1);ball(.24,-.12,.3,.09,.055,.03,0xf49ac1) // blush
+ball(0,.24,-.06,.4,.28,.38,0x2b2320)
+ball(0,.34,.04,.42,.2,.42,0x23222b);box(0,.28,.4,.52,.07,.34,0x23222b,.03)
+box(0,.42,.3,.16,.16,.04,0xf49ac1,.02).rotation.z=.78
+ball(-.24,-.12,.3,.09,.055,.03,0xf49ac1);ball(.24,-.12,.3,.09,.055,.03,0xf49ac1)
 for(let i of [-1,1]){
  parent=head;ball(i*.13,-.04,.325,.033,.052,.027,dark)
  parent=pivot(visitor,i*.145,.54,0);feet.push(parent)
- // Baggy black pants, yellow side stripe, red socks, chunky yellow sneakers.
- box(0,-.19,0,.29,.42,.31,0x23222b,.09)
- box(i*.15,-.19,0,.03,.4,.1,0xf6c945,.01)
- box(0,-.435,.02,.24,.09,.27,0xd93a2b,.03)
- box(0,-.5,.06,.27,.13,.4,0xf6c945,.06);box(0,-.555,.06,.28,.04,.41,0xffffff,.02)
- box(0,-.47,.24,.2,.05,.06,0xd93a2b,.02)
- parent=pivot(body,i*.38,.38,0);arms.push(parent)
- // Yellow jacket sleeves with black heart spots.
- box(0,-.14,0,.23,.3,.26,0xf6c945,.09)
- for(let [hx,hy] of [[-.04,-.06],[.05,-.18],[-.02,-.27]])
-  box(hx,hy,.135,.09,.09,.03,0x23222b,.01).rotation.z=.78
- box(i*.12,-.14,0,.03,.1,.1,0x23222b,.01).rotation.z=.78
- box(0,-.36,0,.16,.16,.19,0xf6c945,.06);ball(0,-.48,0,.082,.1,.094,0xffc79b)
+ box(0,-.19,0,.31,.44,.33,0x6b4fa1,.1)
+ box(i*.16,-.2,.08,.04,.36,.05,0xc6e86b,.01);box(i*.1,-.32,.18,.12,.12,.03,0xb9a7e6,.01).rotation.z=.78
+ box(0,-.5,.06,.28,.14,.42,0xf3ead8,.06);box(0,-.555,.06,.29,.04,.43,0xffffff,.02)
+ parent=pivot(body,i*.39,.38,0);arms.push(parent)
+ box(0,-.16,0,.24,.36,.27,0xcabff0,.09)
+ for(let k=0;k<3;k++)box(0,-.06-k*.12,.14,.2,.04,.03,k%2?0xf6c6e3:0xffffff,.01)
+ ball(0,-.42,0,.082,.1,.094,0xffc79b)
 }
 parent=S
 let pos=.291,goal=pos,keys={},night=false

@@ -60,7 +60,7 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  // A twin-reel projector sits on a small wooden stand.
  const projector=new T.Group()
  // Centered on the screen axis at lens height, so the beam hits squarely.
- projector.position.set(0,0,2.45)
+ projector.position.set(0,0,2.82)
  beach.add(projector)
  const enamel=0x194b48,trim=0xf9bf65,iron=0x302833,paint=0xb4402a
  function part(g,color,x,y,z,axis,angle){
@@ -95,7 +95,7 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  const beamGeo=new T.BufferGeometry(),xyz=[],alpha=[]
  const corners=[[-1.15,-.74],[1.15,-.74],[1.15,.74],[-1.15,.74]]
  for(let j=0;j<4;j++){
-   xyz.push(0,0,1.84,...corners[j],.07,...corners[(j+1)%4],.07)
+   xyz.push(0,0,2.21,...corners[j],.07,...corners[(j+1)%4],.07)
    alpha.push(.29,.02,.02)
  }
  beamGeo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
@@ -104,27 +104,64 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
   uniforms:{strength:{value:1}},vertexShader:'attribute float a;varying float v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'varying float v;uniform float strength;void main(){gl_FragColor=vec4(1.,.87,.52,v*strength);}'})
  beach.add(new T.Mesh(beamGeo,beam))
- // Two lounge chairs flank the projector, facing the screen, with an umbrella.
+ // Striped canvas lounge chairs, scalloped umbrella and popcorn table.
  const sandY=-1.475
+ function stripeTexture(color){
+   const cv=document.createElement('canvas');cv.width=128;cv.height=128
+   const ctx=cv.getContext('2d')
+   for(let i=0;i<8;i++){ctx.fillStyle=i%2?color:'#fff6e3';ctx.fillRect(i*16,0,16,128)}
+   const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
+   tex.wrapS=tex.wrapT=T.RepeatWrapping;return tex
+ }
  function beachPart(parent,g,color,x,y,z,rx=0,rz=0){
-   const m=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.75}))
-   m.position.set(x,y,z);m.rotation.x=rx;m.rotation.z=rz
+   const mat=color.isMaterial?color:new T.MeshStandardMaterial({color,roughness:.75})
+   const m=new T.Mesh(g,mat);m.position.set(x,y,z);m.rotation.x=rx;m.rotation.z=rz
    m.castShadow=true;m.receiveShadow=true;parent.add(m);return m
  }
- function loungeChair(x,color){
-   const chair=new T.Group();chair.position.set(x,sandY,1.45);beach.add(chair)
-   beachPart(chair,new boxGeo(.58,.07,1.0,1,.03),color,0,.3,0,-.08)
-   beachPart(chair,new boxGeo(.58,.78,.07,1,.03),color,0,.62,.48,-.62)
-   beachPart(chair,new boxGeo(.5,.06,.34,1,.025),0xfff3d6,0,.36,-.28,-.08)
-   for(const sx of [-.24,.24])for(const sz of [-.4,.4])
-     beachPart(chair,new boxGeo(.06,.3,.06,1,.02),0x873e24,sx,.15,sz)
+ const wood=0x9a5a33
+ function loungeChair(x,stripe){
+   const chair=new T.Group();chair.position.set(x,sandY,1.62);chair.rotation.y=x<0?.1:-.1;beach.add(chair)
+   const canvas=new T.MeshStandardMaterial({map:stripeTexture(stripe),roughness:.85})
+   // Striped canvas seat and reclined back, facing the screen (-z).
+   beachPart(chair,new boxGeo(.6,.06,1.02,1,.025),canvas,0,.34,-.02,-.07)
+   beachPart(chair,new boxGeo(.6,.82,.06,1,.025),canvas,0,.68,.5,-.58)
+   beachPart(chair,new boxGeo(.44,.13,.3,1,.05),0xfff3d6,0,.47,-.34,-.07) // cushion
+   // Wooden frame: side rails, armrests and legs.
+   for(const sx of [-.33,.33]){
+     beachPart(chair,new boxGeo(.06,.07,1.1,1,.02),wood,sx,.3,0)
+     beachPart(chair,new boxGeo(.07,.05,.62,1,.02),wood,sx,.56,.08)
+     beachPart(chair,new boxGeo(.055,.26,.055,1,.02),wood,sx,.43,-.18)
+     beachPart(chair,new boxGeo(.06,.34,.06,1,.02),wood,sx,.16,-.44,.12)
+     beachPart(chair,new boxGeo(.06,.34,.06,1,.02),wood,sx,.16,.44,-.12)
+     beachPart(chair,new boxGeo(.055,.85,.055,1,.02),wood,sx,.66,.53,-.58)
+   }
  }
- loungeChair(-.98,0x2a9d8f)
- loungeChair(.98,0xe76f51)
- const umbrella=new T.Group();umbrella.position.set(-1.62,sandY,2.05);umbrella.rotation.z=.1;beach.add(umbrella)
- beachPart(umbrella,new T.CylinderGeometry(.03,.03,1.95,8),0x873e24,0,.97,0)
- beachPart(umbrella,new T.ConeGeometry(.88,.36,8),0xf4a261,0,2.02,0)
- beachPart(umbrella,new T.SphereGeometry(.06,8,6),0xb4402a,0,2.24,0)
+ loungeChair(-1.06,'#e76f51') // cream / coral
+ loungeChair(1.06,'#2a9d8f')  // cream / teal
+ // Small side table between the chairs with a popcorn bucket.
+ const table=new T.Group();table.position.set(0,sandY,1.58);beach.add(table)
+ beachPart(table,new T.CylinderGeometry(.27,.27,.045,20),wood,0,.46,0)
+ beachPart(table,new T.CylinderGeometry(.035,.035,.44,10),wood,0,.22,0)
+ beachPart(table,new T.CylinderGeometry(.16,.19,.04,16),wood,0,.02,0)
+ const bucket=new T.MeshStandardMaterial({map:stripeTexture('#d64541'),roughness:.8})
+ beachPart(table,new T.CylinderGeometry(.13,.095,.2,16,1,true),bucket,-.07,.59,0)
+ for(let i=0;i<7;i++){
+   const a=i/7*Math.PI*2
+   beachPart(table,new T.IcosahedronGeometry(.052,0),0xffe9b8,-.07+Math.cos(a)*.07,.71+(i%2)*.03,Math.sin(a)*.07)
+ }
+ beachPart(table,new T.CylinderGeometry(.045,.04,.15,12),0x35b6c9,.14,.56,.05) // drink cup
+ beachPart(table,new T.CylinderGeometry(.012,.012,.17,6),0xe76f51,.16,.68,.05,0,.25) // straw
+ // Scalloped cream/coral umbrella, off to the left so it never crosses the beam.
+ const umbrella=new T.Group();umbrella.position.set(-1.78,sandY,2.18);umbrella.rotation.z=.09;beach.add(umbrella)
+ beachPart(umbrella,new T.CylinderGeometry(.032,.032,2.0,10),wood,0,1.0,0)
+ const canopy=new T.MeshStandardMaterial({map:stripeTexture('#e76f51'),roughness:.85,side:T.DoubleSide})
+ beachPart(umbrella,new T.ConeGeometry(.95,.38,24,1,true),canopy,0,2.08,0)
+ for(let i=0;i<16;i++){ // scalloped rim
+   const a=i/16*Math.PI*2
+   const sc=beachPart(umbrella,new T.SphereGeometry(.105,10,8),i%2?0xe76f51:0xfff6e3,Math.cos(a)*.93,1.9,Math.sin(a)*.93)
+   sc.scale.set(1,.55,1)
+ }
+ beachPart(umbrella,new T.SphereGeometry(.065,10,8),0xb4402a,0,2.32,0)
  let index=0,spool=0
  function select(){
    image.map=rolls[index];image.needsUpdate=true

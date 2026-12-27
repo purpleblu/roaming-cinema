@@ -30,7 +30,7 @@ purpleblu2323@gmail.com`,
   {name:'Magnet Mouse',image:'reels/magnet-mouse.jpg',url:'https://purpleblu.github.io/magnet-mouse/template/'}
  ],
  // 只填 Supabase 的公开项目地址与 publishable key，留空时仅保存在当前浏览器。
- guestbook:{url:'',publishableKey:''},
+ guestbook:{url:'https://ypozvafqnlhhtdbqtfzm.supabase.co',publishableKey:'sb_publishable_xXfD9ArnU3WPUAlH7XcK_w_5fxC_SLd'},
  articles:[
    {slug:'yiqie-ru-ni-suo-jian',title:'一切如你所见',subtitle:'You can see everything',date:'2026.12.15',cover:'articles/poster.webp'}
  ]

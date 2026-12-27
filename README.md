@@ -21,11 +21,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 接入公开留言
 
-未配置时，留言只写入当前浏览器的本地存储。不会自动上传这些试写内容。公开模式会展示所有访客提交的昵称和留言，部署前请考虑是否需要额外的垃圾留言防护。
+首页通过 content.js 中的 guestbook 配置访问 Supabase public.comments。匿名访客可以读取和新增留言，提交字段为 name 和 content（最多 200 字），created_at 由数据库生成。刷新页面或重开猫摊可查看最新 50 条。
 
-1. 在预定的 Supabase 项目中确认 public.popcorn 表名未被其他功能占用。打开 SQL Editor 运行根目录的 `popcorn.sql`，确认 Data API 可访问 public 架构。
-2. 在根目录 `content.js` 的 `guestbook` 填项目 URL 和 publishableKey，使用 sb_publishable_ 开头的可公开密钥。私密密钥和 service_role 不得放进网页或提交到仓库。
-3. 将更新的文件提交到 main 分支，等 Pages 发布。可以在两个浏览器间测试新留言，在 Supabase Table Editor 的 popcorn 表中删除测试内容。访客刷新页面或重开猫摊即可看到更新。
+共享读取失败时显示本机留言，提交失败时尝试保存在本机。旧留言和本机保存的留言不会自动上传。旧版 popcorn.sql 仅适用于原来的 popcorn 表，当前项目无需运行。
 
 [Supabase 数据权限说明](https://supabase.com/docs/guides/api/securing-your-api)
 

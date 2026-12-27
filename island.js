@@ -174,18 +174,18 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  // Anonymous guestbook. No remote calls are made while the keys are empty.
  const cfg=C.guestbook,cloud=!!(cfg.url&&cfg.publishableKey)
  const storage='cinema.local-popcorn.v1'
- const api=cfg.url.replace(/\/$/,'')+'/rest/v1/popcorn'
- let messages=[],partial=false,serial=0
+ const api=cfg.url.replace(/\/$/,'')+'/rest/v1/comments'
+ let messages=[],serial=0
  async function request(query,body){
-   const options={headers:{apikey:cfg.publishableKey},signal:AbortSignal.timeout(10000)}
+   const options={headers:{apikey:cfg.publishableKey,Authorization:`Bearer ${cfg.publishableKey}`},signal:AbortSignal.timeout(4000)}
    if(body){
      options.method='POST'
-     Object.assign(options.headers,{'Content-Type':'application/json',Prefer:'return=representation'})
+     Object.assign(options.headers,{'Content-Type':'application/json'})
      options.body=JSON.stringify(body)
    }
    const r=await fetch(api+query,options)
    if(!r.ok)throw new Error('留言服务暂不可用')
-   return r.json()
+   if(!body)return r.json()
  }
  const puff=new T.IcosahedronGeometry(1,0)
  const butter=new T.MeshStandardMaterial({color:0xffe5a3,roughness:.88})
@@ -228,27 +228,24 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
      div.append(title,p);feed.append(div)
    }
  }
+ function localMessages(){
+   try{
+     const list=JSON.parse(localStorage.getItem(storage)||'[]')
+     return Array.isArray(list)?list:[]
+   }catch{return []}
+ }
  async function load(){
    const id=++serial
+   let list
    try{
-     let list=[]
-     if(!cloud)list=JSON.parse(localStorage.getItem(storage)||'[]')
-     else{
-       let cursor=''
-       while(true){
-         const batch=await request('?select=id,nickname,message&order=id.desc&limit=200'+cursor)
-         if(id!==serial)return
-         if(!batch.length)break
-         list.push(...batch)
-         cursor='&id=lt.'+batch.at(-1).id
-       }
-     }
-     if(id!==serial)return
-     messages=list;partial=false;render()
+     list=cloud?(await request('?select=*&order=created_at.desc&limit=50'))
+       .map(({name,content})=>({nickname:name,message:content})):localMessages()
    }catch{
-     partial=true
-     if($('#feedback'))$('#feedback').textContent='留言读取失败，请稍后重试。'
+     list=localMessages()
    }
+   if(id!==serial)return
+   messages=list
+   render()
  }
  load()
  function counter(){
@@ -256,7 +253,7 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
    section.innerHTML=`<small>POPCORN STAND</small><h2>猫咪爆米花</h2>
     <p class="hello"></p><form id="corn">
      <input name="nickname" maxlength="20" autocomplete="nickname" aria-label="昵称" required placeholder="怎么称呼你？">
-     <textarea name="message" maxlength="240" rows="3" aria-label="留言" placeholder="给这座小岛留句话吧…" required></textarea>
+     <textarea name="message" maxlength="200" rows="3" aria-label="留言" placeholder="给这座小岛留句话吧…" required></textarea>
      <div class="submit"><span id="tally"></span><button class="action">留一颗爆米花</button></div>
      <p id="feedback" role="status"></p>
     </form><div id="feed"></div>`
@@ -264,23 +261,34 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
    const form=$('#corn'),feedback=$('#feedback')
    const hint=cloud?'留言会公开展示，请勿填写隐私信息。':'本机体验 · 留言只保存在这个浏览器。'
    feedback.textContent=hint;render()
-   if(cloud||partial)load()
+   load()
    form.onsubmit=async e=>{
      e.preventDefault()
      const row=Object.fromEntries(Array.from(new FormData(form),([k,v])=>[k,v.trim()]))
      if(!row.nickname||!row.message){feedback.textContent='昵称和留言都要填哦。';return}
      const btn=form.querySelector('button')
      if(btn.disabled)return
+     if(row.message.length>200){feedback.textContent='留言最多 200 字。';return}
      btn.disabled=true
+     let shared=false
+     if(cloud){
+       try{
+         await request('',{name:row.nickname,content:row.message})
+         shared=true
+       }catch{/* Keep failed submissions private on this device. */}
+     }
      try{
-       if(cloud){const [entry]=await request('?select=id,nickname,message',row);serial++;messages.unshift(entry)}
-       else{
-         const next=[row,...JSON.parse(localStorage.getItem(storage)||'[]')]
-         localStorage.setItem(storage,JSON.stringify(next));messages=next
+       serial++
+       if(shared){
+         messages=[row,...messages].slice(0,50)
+       }else{
+         const next=[row,...localMessages()]
+         localStorage.setItem(storage,JSON.stringify(next))
+         messages=next
        }
        form.elements.message.value='';render();pop()
-       feedback.textContent=cloud?'已公开留言。':'已保存在本机，只有你能看到。'
-       if(cloud)load()
+       feedback.textContent=shared?'已公开留言。':'已保存在本机，未确认公开。'
+       if(shared)load()
      }catch{feedback.textContent='未能确认保存，请检查后重试。'}
      finally{btn.disabled=false}
    }

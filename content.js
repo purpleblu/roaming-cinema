@@ -26,7 +26,8 @@ purpleblu2323@gmail.com`,
  portfolio:'https://purpleblu.github.io/roaming-cinema/portfolio/',
  reels:[
   {name:'Eyesball',image:'reels/eyesball.jpg',url:'https://purpleblu.github.io/eyesball-landing/'},
-  {name:'No7ely',image:'reels/no7ely.jpg',url:'https://purpleblu.github.io/puji/'}
+  {name:'No7ely',image:'reels/no7ely.jpg',url:'https://purpleblu.github.io/puji/'},
+  {name:'Magnet Mouse',image:'reels/magnet-mouse.jpg',url:'https://purpleblu.github.io/magnet-mouse/template/'}
  ],
  // 只填 Supabase 的公开项目地址与 publishable key，留空时仅保存在当前浏览器。
  guestbook:{url:'',publishableKey:''},

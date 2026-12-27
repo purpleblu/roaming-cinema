@@ -1,93 +1,96 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>李淇凡 Li Qifan — 运营与 AI 产品</title>
-<meta name="description" content="李淇凡的个人作品集。带领 40 人团队运营山东财经大学官方抖音，任期涨粉 22k+。这里收录了我的AI 视频工具、视频作品和交互实验。">
-<link rel="icon" href="bloom.svg">
-<script>
-const systemTheme=matchMedia('(prefers-color-scheme: dark)')
-function setTheme(choice){
-  document.documentElement.dataset.theme=choice||(systemTheme.matches?'dark':'light')
-}
-try{setTheme(localStorage.getItem('qifan-theme'))}catch{setTheme()}
-</script>
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="content.js?v=4"></script>
-<script defer src="main.js?v=4"></script>
-<script defer src="flower.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>李淇凡 Li Qifan · AI 产品与内容运营</title>
+  <meta name="description" content="李淇凡的作品集。从钢琴谱标注工具 No7ely 到山东财经大学校官抖，看看我怎样做产品、带团队、拍视频。">
+  <link rel="icon" href="bloom.svg">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+    function setTheme(choice) {
+      document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light')
+    }
+    try { setTheme(localStorage.getItem('qifan-theme')) } catch { setTheme() }
+  </script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="content.js?v=6"></script>
+  <script defer src="main.js?v=6"></script>
+  <script defer src="flower.js"></script>
 </head>
 <body id="top">
-<header>
-  <nav id="nav" aria-label="主导航">
-    <a href="#selected">精选</a><a href="#video">内容运营</a><a href="#lab">实验</a><a href="#about">关于</a>
-    <a href="#contact">联系</a><a href="resume.pdf" download="李淇凡-简历.pdf">简历下载 ↓</a>
-    <a href="https://purpleblu.github.io/roaming-cinema/">个人主页 ↗</a>
-  </nav>
-  <a class="signature" href="#top" aria-label="李淇凡作品集，返回顶部"><img class="light" src="assets/signature-black.png" alt=""><img class="dark" src="assets/signature-white.png" alt=""></a>
-  <button id="theme" aria-label="切换深浅模式"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
-  <button id="menu" aria-controls="nav" aria-expanded="false">菜单</button>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M3.6 10a8.5 8.5 0 1 1 1.8 7M3.6 4.5V10H9"/></symbol>
+</svg>
+<a class="skip" href="#works">跳到作品</a>
+<header class="site-head">
+  <div class="wrap mast">
+    <a class="signature" href="#top" aria-label="李淇凡作品集，回到顶部"><img class="light" src="assets/signature-black.png" alt=""><img class="dark" src="assets/signature-white.png" alt=""></a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#works">作品</a><a href="#about">关于我</a><a href="#contact">联系</a>
+      <a class="home" href="https://purpleblu.github.io/roaming-cinema/" target="_blank" rel="noopener">个人主页 <svg><use href="#up-right"/></svg></a>
+    </nav>
+    <a class="resume" href="resume.pdf" download="李淇凡-简历.pdf">下载简历 <svg><use href="#download"/></svg></a>
+    <button id="theme" aria-label="切换深浅模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开菜单"><i></i><i></i></button>
+  </div>
 </header>
-<main>
-<section id="hero">
-  <div class="name">
-    <p class="micro">Portfolio &nbsp; / &nbsp; 2026</p>
-    <h1>李淇凡</h1>
-    <span>Li Qifan</span>
-  </div>
-  <canvas aria-label="一朵由金黄色粒子组成的花，触碰花瓣可以拨动粒子"></canvas>
-  <div class="direction">
-    <h2>运营与 AI 产品</h2>
-    <p>从校园官抖运营到 AI 视频工具，<br>我在意人为什么停下来，<br>又为什么愿意回来。</p>
-  </div>
-  <div class="base">
-    <a href="#overview" class="scroll micro"><svg width="17" height="30" viewBox="0 0 17 30" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8.5 0v28m-7-7 7 7 7-7"/></svg>Scroll</a>
-    <button id="replay" aria-label="重播花开动画"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.6 10a8.5 8.5 0 1 1 1.8 7M3.6 4.5V10H9"/></svg>重播花开</button>
-    <a class="peak" href="#video">单条最高播放 <b>72.8<small> 万</small></b></a>
-  </div>
-</section>
-<section id="overview" class="block">
-  <div class="split"><h2 class="micro">What I do</h2>
-  <div><p class="statement">我做内容，也做产品。</p>
-    <p class="intro">运营学校官抖时，我找选题擅长抓热点，用剪辑赋予视频意义，用创意讲好校园故事。<br>做Eyesball视频创作产品时，我抓住人工剪辑繁琐低效的痛点，用模板和工作流去优化视频特效的制作，同时用炫酷的创意吸引用户眼球。</p>
-    <p class="bio"></p></div></div>
-  <dl id="numbers"></dl>
-  <div class="split index"><h2 class="micro">Index</h2>
-    <nav aria-label="作品分类" id="index-links"></nav>
-  </div>
-</section>
-<section id="selected" class="block">
-  <div class="headline"><h2>精选案例</h2><span class="micro">Selected works</span></div>
-  <div id="product"></div>
-  <div id="campus"></div>
-</section>
-<section id="creative" class="block"></section>
-<section id="lab" class="block split">
-  <h2 class="micro">实验作品 &nbsp; / &nbsp; Lab</h2><div id="experiments"></div>
-</section>
-<section id="templates" class="block split">
-  <h2 class="micro">模板与 Skill<sup>4</sup></h2>
-  <div class="copy"><h3>建设中</h3><p>正在整理 5 套网页模板，也在开发 Agent Skill。第一套模板来自<a class="link" href="#cinema">漫游电影院</a>。</p>
-  <div id="resources"></div></div>
-  <div id="cinema"></div>
-</section>
-<section id="about" class="block split">
-  <h2 class="micro">关于我 &nbsp; / &nbsp; About</h2>
-  <div class="copy"><h3>你好，我是李淇凡。</h3>
-  <p class="bio"></p>
-  <div id="contact">
-    <a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com ↗</a>
-    <a href="tel:+8618987584334">+86 189 8758 4334</a>
-    <a class="link" href="resume.pdf" download="李淇凡-简历.pdf">下载简历 PDF ↓</a>
-  </div></div>
-</section>
+<main class="wrap">
+  <section id="hero" aria-label="个人介绍">
+    <div class="name">
+      <p class="micro">Portfolio <span>/</span> 2026</p>
+      <h1>李淇凡 <span lang="en">Li Qifan</span></h1>
+    </div>
+    <div class="bloom">
+      <canvas aria-label="金色粒子组成的花，触碰花瓣可以拨动粒子"></canvas>
+      <button id="replay" title="重播花开" aria-label="重播花开"><svg><use href="#repeat"/></svg></button>
+    </div>
+    <div class="direction">
+      <h2>AI 产品与内容运营</h2>
+      <p>我做了一款给钢琴谱自动标音的工具，<br>也和 40 人团队一起，让校官抖涨粉超 2.2 万。</p>
+    </div>
+    <a class="discover" href="#works">查看作品　↓</a>
+  </section>
+  <section id="works" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">我的作品</h2>
+      <div id="filters" role="group" aria-label="按类别筛选作品"></div>
+    </div>
+    <div id="projects" class="projects"></div>
+    <p class="visually-hidden" role="status" id="count"></p>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于我</h2>
+    <div class="bio">
+      <h3>你好，我是李淇凡。</h3>
+      <p>我来自昆明，在山东财经大学计算机与人工智能学院读数字媒体技术。喜欢弹钢琴、剪视频，也喜欢琢磨怎么把创作里反复做的事情交给工具。</p>
+      <p>在校期间，我担任过校官方抖音号负责人，参与选题、分镜、拍摄和后期。我也在 AI 猎头公司 TTC 实习过，从招聘的角度了解 AI 公司和不同岗位。</p>
+      <p>这些网站是我和 Muse、Codex 一起做的。想多逛一会儿，欢迎来我的<a href="https://purpleblu.github.io/roaming-cinema/" target="_blank" rel="noopener">海边电影院</a>。</p>
+    </div>
+    <div id="contact">
+      <h3>联系我</h3>
+      <a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com <svg><use href="#up-right"/></svg></a>
+      <a href="tel:+8618987584334">+86 189 8758 4334</a>
+      <a class="line-link" href="resume.pdf" download="李淇凡-简历.pdf">下载简历 PDF <svg><use href="#download"/></svg></a>
+    </div>
+  </section>
 </main>
-<footer><a href="https://purpleblu.github.io/roaming-cinema/">回个人主页 ↗</a>
-<a class="signature" href="#top" aria-label="返回顶部"><img class="light" src="assets/signature-black.png" alt=""><img class="dark" src="assets/signature-white.png" alt=""></a><a href="#top">回到顶部 ↑</a></footer>
-<dialog id="collection" aria-labelledby="category-title">
-  <div class="bar"><h2 id="category-title"></h2><button aria-label="关闭列表">×</button></div>
-  <div id="rows"></div>
+<footer class="wrap"><span>© 2026 李淇凡</span><a href="#top">回到顶部 <svg><use href="#arrow"/></svg></a></footer>
+<dialog id="detail" aria-labelledby="case-title">
+  <div class="case-bar">
+    <button class="back" data-dismiss><svg><use href="#arrow"/></svg>返回作品</button>
+    <span class="case-kind"></span>
+    <button class="close" data-dismiss aria-label="关闭项目详情"><svg><use href="#x"/></svg></button>
+  </div>
+  <article id="case"></article>
 </dialog>
-<dialog id="evidence" aria-label="作品数据截图"><button aria-label="关闭">×</button><img alt="抖音作品数据详情"></dialog>
-</body></html>
+<dialog id="evidence" aria-label="校官抖视频数据截图">
+  <button class="close" aria-label="关闭数据截图" data-dismiss><svg><use href="#x"/></svg></button>
+  <img alt="抖音作品数据详情">
+</dialog>
+</body>
+</html>

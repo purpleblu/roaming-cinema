@@ -1,249 +1,110 @@
-// 每个分类的 items 是作品列表。featured 填选中的作品 id，决定首页展示哪一件。
-// 新增作品只需 id、title、summary、year，可加 paragraphs、image、url 和 facts。
-// Eyesball 的产品地址填 productUrl。空字符串不显示按钮。
+// 项目的顺序就是页面上的顺序。每个 id 也是项目详情的链接片段，发出链接后请保留。
 window.portfolio = {
-  bio: "李淇凡，山东财经大学计算机与人工智能学院，数字媒体技术专业 ，家乡昆明。曾担任学校官抖负责人，带40余人团队，任期内账号净增粉丝 22k+。在AI猎头公司 TTC 有一段完整的实习经历，对AI行业的岗位和公司有一定理解。",
-  experiments: [
-    ["微光","p5.js",""],
-    ["Eyesball","视觉创作平台",""],
-    ["书影音清单","阅读 · 电影 · 音乐",""],
-    ["磁力鼠","网页小游戏","https://purpleblu.github.io/magnet-mouse/"]
-  ],
-  resources: [
-    ["磁力鼠","小游戏模板","https://purpleblu.github.io/magnet-mouse/template/"],
-    ["Collarbone Swing","企业官网模板","https://purpleblu.github.io/collarbone-swing/"]
-  ], // 每个条目格式同上，例如 ["模板名称","网页模板","https://..."]
-  numbers: [
-    ["22k+", "校官方抖音涨粉"],
-    ["72.8","单条最高播放","万"],
-    ["40","创作团队规模","人"]
-  ],
-  categories: {
-  "ai": {
-    "title": "AI 产品",
-    "featured": "eyesball",
-    "items": [
-      {
-        "id": "eyesball",
-        "title": "Eyesball视觉创作平台",
-        "year": "2026",
-        "date": "2026 年 11 月",
-        "summary": "一句话，把在 PR 和 AE 里要调半天的特效，做成网页里上传就能生成的东西。",
-        "facts": [
-          [
-            "问题",
-            "我自己剪视频时经常卡在特效上。同样的特效，运用在不同地方，由于参数不同又得重新手搓，时间全耗在繁琐的工作上。"
-          ],
-          [
-            "做法",
-            "Eyesball 现在上线了两个功能。第一个，上传视频，它分析画面的明暗和物体特征，自动叠加粉色方块和圆圈，做成几何混剪。第二个，输入英文，生成能旋转和自由飞行的 3D 动态文字。更多功能静候更新。"
-          ],
-          [
-            "成果",
-            "产品和官网都已上线，任何人打开网页就能用。官网五幕滚动叙事，黑白手绘打底，粉色只在功能登场时出现。"
-          ],
-          [
-            "复盘",
-            "工具的价值是把人从繁琐操作里放出来。炫酷的特效搭配简单的操作，才能解放用户的双手。下一步继续扩特效库，让更多效果变成上传即得。"
-          ]
-        ],
-        "image": "assets/eyesball.jpg",
-        "url": "https://purpleblu.github.io/eyesball-landing/",
-        "productUrl": ""
-      }
-    ]
-  },
-  "video": {
-    "title": "内容运营",
-    "featured": "campus",
-    "items": [
-      {
-        "id": "campus",
-        "title": "校官方抖音",
-        "year": "2024–2026",
-        "summary": "和 40 人团队一起，把校园日常拍成同学们愿意点赞，愿意转发的短片。",
-        "facts": [
-          [
-            "角色",
-            "视创组组长和校官方抖音号总负责人。"
-          ],
-          [
-            "问题",
-            "多人轮流拍摄，怎样既保证质量按时更新，又留时间尝试新选题。"
-          ],
-          [
-            "做法",
-            "按周排期，每周固定选题会，把选题池和三审三校和数据复盘连起来。同时我也入场参与策划和分镜、现场调度和后期，将经验分享给学弟学妹，带领团队共同进步。"
-          ],
-          [
-            "成果",
-            "任期内涨粉 22k+，个人累计产出 30 余条成片，单条最高播放 72.8 万。"
-          ],
-          [
-            "复盘",
-            "《你和冬天一起来了》被分享 1.1 万次，这是我做过数据最高的一条视频，点赞量在全官抖排第二。说明只要追对热点，创意和拍摄剪辑质量到位，就能产出好作品。"
-          ]
-        ]
-      },
-      {
-        "date": "2024.11.09",
-        "views": "72.8 万",
-        "likes": "1.9 万",
-        "shares": "1.1 万",
-        "url": "https://v.douyin.com/mX2K6qk7d1A/",
-        "src": "korean-snow",
-        "summary": "你和冬天一起来了",
-        "title": "韩剧下雪",
-        "year": "2024",
-        "cover": "assets/cover-01-korean-snow.jpg",
-        "id": "v1"
-      },
-      {
-        "date": "2025.10.09",
-        "views": "11.3 万",
-        "likes": "3046",
-        "shares": "856",
-        "url": "https://v.douyin.com/042q-THKNqs/",
-        "src": "kuala-lumpur-hotspot",
-        "summary": "晴天、雨天，小山和你的每一天",
-        "title": "热点视频",
-        "year": "2025",
-        "cover": "assets/cover-02-hotspot-video.jpg",
-        "id": "v2"
-      },
-      {
-        "date": "2025.07.29",
-        "views": "5.9 万",
-        "likes": "1006",
-        "shares": "402",
-        "url": "https://v.douyin.com/-MVnQWP0klI/",
-        "src": "cutout-campus",
-        "summary": "漫步校园，小心这几种猛兽",
-        "title": "剪切画风",
-        "year": "2025",
-        "cover": "assets/cover-03-cutout-campus.jpg",
-        "id": "v3"
-      },
-      {
-        "date": "2025.12.14",
-        "views": "2.9 万",
-        "likes": "1013",
-        "shares": "461",
-        "url": "https://v.douyin.com/VDsLRCZeuqQ/",
-        "src": "xiaoshan-place-names",
-        "summary": "在学习完“小山地名学”后，你将会……",
-        "title": "小山地名学",
-        "year": "2025",
-        "cover": "assets/cover-04-xiaoshan-place-names.jpg",
-        "id": "v4"
-      }
-    ]
-  },
-  "aigc": {
-    "title": "AIGC 创作",
-    "featured": "creative",
-    "items": [
-      {
-        "id": "creative",
-        "title": "《我需要创意》",
-        "summary": "我独立完成的三分多钟短片，波普漫画海报的平面语言和三维场景放进同一支片子。",
-        "year": "2026",
-        "paragraphs": [
-          "制作全程只用各家 AI 工具的免费额度，每次生成机会有限，先把构图和色彩和镜头动作写进提示词，再逐轮调整。",
-          "逐镜生成 AI 视频时主角的脸一直漂，我中途换了打法。立绘说话不用 AI 转视频，每个姿势出闭嘴和小张嘴两张图，剪辑时逐帧切换，脸就稳住了。"
-        ],
-        "note": "个人创作，未公开放映。",
-        "image": "assets/wo-xuyao-chuangyi-hunter-cover.jpg"
-      }
-    ]
-  },
-  "skills": {
-    "title": "模板与 Skill",
-    "featured": "cinema",
-    "items": [
-      {
-        "title": "漫游电影院",
-        "id": "cinema",
-        "year": "2026",
-        "summary": "我把个人网站放进了一座可以绕着走的海边电影院。",
-        "url": "https://purpleblu.github.io/roaming-cinema/",
-        "facts": [
-          [
-            "角色",
-            "个人项目，场景设计与交互开发"
-          ],
-          [
-            "问题",
-            "怎么让访客自由探索，又能直接找到作品和联系方式？"
-          ],
-          [
-            "做法",
-            "从等距视角搭建低多边形场景，把简介放在前台、作品放进放映厅，再给每个去处配上导航。"
-          ],
-          [
-            "成果",
-            "上线桌面和手机两种布局，提供傍晚与夜场两种光照。绕到背面还能看到玻璃水族馆。"
-          ],
-          [
-            "复盘",
-            "手机上容易点偏的场景入口，我另外做成了底部按钮。找作品的人可以直达，想逛的人可以慢慢走。"
-          ]
-        ]
-      },
-      {
-        "title": "磁力鼠 Magnet Mouse",
-        "id": "magnet-mouse",
-        "year": "2026",
-        "summary": "在这个小游戏页模板里，老鼠举着磁铁吸车拼墙，凑满一排就能放出冲击波。",
-        "url": "https://purpleblu.github.io/magnet-mouse/template/",
-        "image": "assets/magnet-mouse.jpg",
-        "facts": [
-          [
-            "问题",
-            "我想做个简单好玩又能很快上线的小游戏，再把页面做成下次能直接用的模板。"
-          ],
-          [
-            "做法",
-            "我把仓鼠跑酷和俄罗斯方块的拼墙消除放在一起，让老鼠举着磁铁吸车，拼满一排就触发磁铁爆发。擦边时车会弹飞，快撑不住时还有油罐车能救命，输起来也没那么憋屈。"
-          ],
-          [
-            "成果",
-            "游戏和模板页都已上线，手机和电脑都能玩。"
-          ],
-          [
-            "复盘",
-            "辛苦拼起来的墙少了一排，原本像是挨了罚。给消除加上冲击波，拆墙就成了奖励。最好玩的地方就在这一下翻转。"
-          ]
-        ]
-      }      ,
-      {
-        "title": "Collarbone Swing",
-        "id": "collarbone-swing",
-        "year": "2026",
-        "summary": "一家帮地球消费品牌卖去其他星球的出海服务商官网，结构和语气完全按真实企业来。",
-        "url": "https://purpleblu.github.io/collarbone-swing/",
-        "image": "assets/collarbone-swing.jpg",
-        "facts": [
-          [
-            "问题",
-            "企业官网模板最容易做成谁都能套的空壳，换个公司名毫无区别。"
-          ],
-          [
-            "做法",
-            "我先拆真实出海公司的网站结构，首屏定位加数据，案例用大数字打头，再补市场指南和方法论。然后把目的地从国家换成星球，火星走地下商场，木卫二走冰下物流，土卫六大气太厚所以音频广告转化高。文案全程一本正经，一句俏皮话都不漏。"
-          ],
-          [
-            "成果",
-            "首屏全息粒子地球可以拖动旋转，点开星球有市场卡片。三个案例各带一个本地化洞察，饮料去火星改铁锈味，护肤去木卫二把防晒换成抗辐射。"
-          ],
-          [
-            "复盘",
-            "荒诞感不用喊出来。排版越专业，内容越离谱，访客自己发现不对劲的那个停顿就是记忆点。公司名是我艺名锁骨荡秋千的直译，模板是假的，痕迹是真的。"
-          ]
-        ]
-      }
-
-    ]
-  }
-}
+  filters: ['全部', '产品工具', '内容运营', '网站与互动', '影像创作'],
+  projects: [
+    {
+      id: 'no7ely', name: 'No7ely', subtitle: '钢琴谱标注工具',
+      category: '产品工具', state: 'Windows 已发布', date: '2026',
+      cover: 'no7ely.jpg', alt: 'No7ely 粉色网点风格的钢琴谱标注工具首页',
+      summary: 'Windows 版自动识谱，网页可手动标注和导出。',
+      role: '产品设计与开发', read: '产品拆解',
+      links: [['试用网页版', 'https://purpleblu.github.io/puji/#editor'], ['Windows 下载页', 'https://github.com/purpleblu/puji/releases/tag/v0.1.1'], ['产品官网', 'https://purpleblu.github.io/puji/']],
+      intro: '练一首新曲子前，我常常因为读谱障碍很难视奏，要先在谱子上写一遍数字，打一遍小抄。我想把这一步交给电脑，同时保留自己改谱的自由。',
+      facts: [
+        ['标什么', '我把音高标成 1 到 7，粉色对应右手，蓝色对应左手。数字表示音名，指法由演奏者自己决定。原谱保留下来，方便对照八度和节奏。'],
+        ['两种用法', '在 Windows 上打开图片或 PDF，软件调用 Audiveris 在本地识别乐谱。只想试一试的人可以在网页打开预先处理好的 8 页示例，或者导入自己的图片手动标注。'],
+        ['留出纠错的余地', '左右手交叉、和弦密集或中途换谱号时，识别结果需要人工核对。点一下数字就能修改，关闭标注层可以对照原谱，最后按页导出 PNG。'],
+        ['下一步', '我想用同一页谱子比较全手动和自动识别后校对的总耗时，同时记录哪些小节最常需要返工。']
+      ]
+    },
+    {
+      id: 'video', name: '山东财经大学校官抖', subtitle: '内容运营',
+      category: '内容运营', state: '4 条代表作', date: '2024.10 – 2026.05',
+      cover: 'campus-snow.jpg', alt: '《你和冬天一起来了》中两人在雪夜的透明伞下相拥',
+      summary: '个人产出 30 余条视频，单条最高播放 72.8 万。',
+      role: '校官方抖音号负责人', read: '运营复盘',
+      intro: '怎样让 40 人的团队轮流拍摄、按时交片，还能留出时间追一个突然出现的热点？',
+      facts: [
+        ['团队怎么运转', '每周开选题会，把选题池、拍摄排期、三审三校和发布后的数据复盘串起来。我也参与分镜、现场调度和后期，把拍摄剪辑经验传给新成员。'],
+        ['我和团队的成果', '任期内，学校官方抖音账号净增粉丝 2.2 万以上。我个人累计产出 30 余条成片，其中韩剧下雪选题《你和冬天一起来了》获得 72.8 万次播放和 1.1 万次分享。'],
+        ['哪些内容会被转发', '《小山地名学》有 2.9 万次播放、461 次分享。剪切画风的校园短片有 5.9 万次播放、402 次分享。熟悉的地名会不会让人想起一起走过那条路的同学？两条片发布时间不同，我想再看评论和相同时间窗口的数据，验证这个猜想。']
+      ],
+      videos: [
+        {"date":"2024.11.09","views":"72.8 万","likes":"1.9 万","shares":"1.1 万","url":"https://v.douyin.com/mX2K6qk7d1A/","src":"korean-snow","summary":"你和冬天一起来了","title":"韩剧下雪","cover":"cover-01-korean-snow.jpg"},
+        {"date":"2025.10.09","views":"11.3 万","likes":"3046","shares":"856","url":"https://v.douyin.com/042q-THKNqs/","src":"kuala-lumpur-hotspot","summary":"晴天、雨天，小山和你的每一天","title":"热点视频","cover":"cover-02-hotspot-video.jpg"},
+        {"date":"2025.07.29","views":"5.9 万","likes":"1006","shares":"402","url":"https://v.douyin.com/-MVnQWP0klI/","src":"cutout-campus","summary":"漫步校园，小心这几种猛兽","title":"剪切画风","cover":"cover-03-cutout-campus.jpg"},
+        {"date":"2025.12.14","views":"2.9 万","likes":"1013","shares":"461","url":"https://v.douyin.com/VDsLRCZeuqQ/","src":"xiaoshan-place-names","summary":"在学习完“小山地名学”后，你将会……","title":"小山地名学","cover":"cover-04-xiaoshan-place-names.jpg"}
+      ]
+    },
+    {
+      id: 'eyesball', name: 'Eyesball', subtitle: '视觉创作平台',
+      category: '产品工具', state: '两个工具可用', date: '2026.11',
+      detailImage: 'shape.jpg', caption: '第二幕用粉色几何图形演示混剪效果',
+      cover: 'eyesball.jpg', alt: 'Eyesball 的黑白手绘眼睛',
+      summary: '用 3D 文字和动态图形做动画，实时预览并导出。',
+      role: '产品构思与官网设计', read: '设计思路',
+      links: [['进入创作平台', 'https://purpleblu.github.io/eyesball-landing/studio/'], ['体验交互官网', 'https://purpleblu.github.io/eyesball-landing/']],
+      intro: '一些好的视觉模型，是可以重复使用的。剪视频时，同一种效果换一段素材就得重调参数。与其每次都在同一个视觉模型的部署上花费太多时间，不如把重复操作做成模板，也让创作者在选择模板时就能看懂效果。',
+      facts: [
+        ['几何混剪', '用一列驶过城市的列车做示意。画面开始只有黑白两色，扫描后才出现粉色方块和圆圈，观众能一眼分清素材和特效。'],
+        ['动态文字', '把立体字放进页面，让人直接拖动、打散、再聚合。这个动作比一段参数介绍更容易让人理解最终的运动效果。'],
+        ['公开范围', '从五幕交互官网可以进入创作平台。试着输入英文做一段 3D 文字动画，或从六种动态图形预设开始，调节参数后导出 PNG 或 WebM。列车混剪是官网演示，暂不支持上传自己的视频。']
+      ]
+    },
+    {
+      id: 'collarbone-swing', name: 'Collarbone Swing', subtitle: '星际出海',
+      category: '网站与互动', state: '虚构商业案例', date: '2026',
+      detailImage: 'cases.jpg', caption: '三个虚构案例，分别展示口味、卖点与渠道的本地化',
+      cover: 'collarbone-swing.jpg', alt: '星际出海英文企业官网与发光地球',
+      summary: '如果消费品牌要卖到土卫六，该把广告投在哪里？',
+      role: '品牌构思、英文文案与网站设计', read: '本地化思路',
+      links: [['浏览英文官网', 'https://purpleblu.github.io/collarbone-swing/']],
+      intro: '我给一家虚构的出海公司做了英文官网。它服务地球上的消费品牌，目的地是六个星际市场。品牌、人口和增长数据均为虚构。',
+      facts: [
+        ['先定语气', '我拆解了出海服务商官网常见的结构，从业务介绍到市场指南、成功案例和预约咨询，全程保持严肃的企业语气。'],
+        ['让环境决定渠道', '土卫六浓雾弥漫，通勤者很难看清屏幕。我把主投渠道换成音频网络，让耳机品牌在通勤时段用声音展示产品。木卫二的护肤品则把宣传重点从防晒换成防辐射。'],
+        ['少选一次', '访客在地球旁点开星球，可以看到当地市场卡片。从卡片预约咨询时，表单会沿用刚才选择的目的地。']
+      ]
+    },
+    {
+      id: 'magnet-mouse', name: '磁力鼠', subtitle: 'Magnet Mouse',
+      category: '网站与互动', state: '在线可玩', date: '2026',
+      detailImage: 'magnet.jpg', caption: '可直接试玩的磁力鼠游戏首页',
+      cover: 'magnet-mouse.jpg', alt: '落日街道上吸起汽车的滑板鼠',
+      summary: '跑酷遇上俄罗斯方块，接住来车，拼满一排释放冲击波。',
+      role: '玩法与交互设计', read: '玩法设计',
+      links: [['直接玩一局', 'https://purpleblu.github.io/magnet-mouse/'], ['查看游戏官网', 'https://purpleblu.github.io/magnet-mouse/template/']],
+      intro: '我做了一款跑酷和俄罗斯方块结合的游戏。玩家需要主动接住来车，还要防止车墙越堆越高。',
+      facts: [
+        ['第一排', '横向拼满四格就能消除一排，拿到 100 分。'],
+        ['让消除变成奖励', '拼满一排消除的车墙并不是惩罚，而是释放冲击波。'],
+        ['再给一次机会', '宽车擦边会弹走并加分，接稳油罐车可以炸掉前方的车墙。即使快堆到第六排，也还有机会救回来。']
+      ]
+    },
+    {
+      id: 'cinema', name: '漫游电影院', subtitle: '个人网站',
+      category: '网站与互动', state: '可自由探索', date: '2026',
+      cover: 'front.webp', alt: '夜色里亮着灯的海边微缩电影院',
+      summary: '在海滩换一卷胶片，绕到影院背面，和鲨鱼打个招呼。',
+      role: '场景设计与交互开发', read: '交互设计',
+      links: [['进入电影院', 'https://purpleblu.github.io/roaming-cinema/']],
+      intro: '我把个人网站放进一座可以绕着走的海边电影院。有人来找作品和简历，也有人只是想随处逛逛。',
+      facts: [
+        ['给内容找个去处', '前台放简介，影厅通往作品集，天台放文章。走到海边，放映机里装着四个网站的胶卷。绕到背面，还藏着一座水族馆。'],
+        ['手机上的取舍', '竖屏看全岛时，场景里的入口小，很容易点偏。我在底部加了区域按钮供人切换视角，顶部始终保留作品集和联系方式。']
+      ]
+    },
+    {
+      id: 'creative', name: '《我需要创意》', subtitle: 'AIGC 短片',
+      category: '影像创作', state: '已完成 · 未公开', date: '2026',
+      cover: 'wo-xuyao-chuangyi-hunter-cover.jpg', alt: '波普漫画风格的《我需要创意》海报',
+      summary: '一支三分多钟的个人短片，用两张嘴型图解决角色变脸。',
+      role: '独立创作', read: '制作手记',
+      intro: '我把波普漫画海报的平面语言和三维场景放进了同一支片子。成片尚未公开放映，这里记录两个制作选择。',
+      facts: [
+        ['有限的生成次数', '制作时只用了各家 AI 工具的免费额度。每次生成前，我先把构图、色彩和镜头动作写进提示词，再根据结果逐轮调整。'],
+        ['让脸稳定下来', '逐镜生成视频时，主角每次开口都会变脸。于是我为每个姿势准备闭嘴和微微张嘴两张立绘，在剪辑时按台词切换。角色说话时，脸部其他部分就稳住了。']
+      ]
+    }
+  ]
 }

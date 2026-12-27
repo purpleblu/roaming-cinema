@@ -27,7 +27,8 @@ purpleblu2323@gmail.com`,
  reels:[
   {name:'Eyesball',image:'reels/eyesball.jpg',url:'https://purpleblu.github.io/eyesball-landing/'},
   {name:'No7ely',image:'reels/no7ely.jpg',url:'https://purpleblu.github.io/puji/'},
-  {name:'Magnet Mouse',image:'reels/magnet-mouse.jpg',url:'https://purpleblu.github.io/magnet-mouse/template/'}
+  {name:'Magnet Mouse',image:'reels/magnet-mouse.jpg',url:'https://purpleblu.github.io/magnet-mouse/template/'},
+  {name:'Collarbone Swing',image:'reels/collarbone-swing.jpg',url:'https://purpleblu.github.io/collarbone-swing/'}
  ],
  // 只填 Supabase 的公开项目地址与 publishable key，留空时仅保存在当前浏览器。
  guestbook:{url:'https://ypozvafqnlhhtdbqtfzm.supabase.co',publishableKey:'sb_publishable_xXfD9ArnU3WPUAlH7XcK_w_5fxC_SLd'},

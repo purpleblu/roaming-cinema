@@ -10,7 +10,8 @@ window.portfolio = {
     ["磁力鼠","网页小游戏","https://purpleblu.github.io/magnet-mouse/"]
   ],
   resources: [
-    ["磁力鼠","小游戏模板","https://purpleblu.github.io/magnet-mouse/template/"]
+    ["磁力鼠","小游戏模板","https://purpleblu.github.io/magnet-mouse/template/"],
+    ["Collarbone Swing","企业官网模板","https://purpleblu.github.io/collarbone-swing/"]
   ], // 每个条目格式同上，例如 ["模板名称","网页模板","https://..."]
   numbers: [
     ["22k+", "校官方抖音涨粉"],
@@ -214,7 +215,34 @@ window.portfolio = {
             "辛苦拼起来的墙少了一排，原本像是挨了罚。给消除加上冲击波，拆墙就成了奖励。最好玩的地方就在这一下翻转。"
           ]
         ]
+      }      ,
+      {
+        "title": "Collarbone Swing",
+        "id": "collarbone-swing",
+        "year": "2026",
+        "summary": "一家帮地球消费品牌卖去其他星球的出海服务商官网，结构和语气完全按真实企业来。",
+        "url": "https://purpleblu.github.io/collarbone-swing/",
+        "image": "assets/collarbone-swing.jpg",
+        "facts": [
+          [
+            "问题",
+            "企业官网模板最容易做成谁都能套的空壳，换个公司名毫无区别。"
+          ],
+          [
+            "做法",
+            "我先拆真实出海公司的网站结构，首屏定位加数据，案例用大数字打头，再补市场指南和方法论。然后把目的地从国家换成星球，火星走地下商场，木卫二走冰下物流，土卫六大气太厚所以音频广告转化高。文案全程一本正经，一句俏皮话都不漏。"
+          ],
+          [
+            "成果",
+            "首屏全息粒子地球可以拖动旋转，点开星球有市场卡片。三个案例各带一个本地化洞察，饮料去火星改铁锈味，护肤去木卫二把防晒换成抗辐射。"
+          ],
+          [
+            "复盘",
+            "荒诞感不用喊出来。排版越专业，内容越离谱，访客自己发现不对劲的那个停顿就是记忆点。公司名是我艺名锁骨荡秋千的直译，模板是假的，痕迹是真的。"
+          ]
+        ]
       }
+
     ]
   }
 }

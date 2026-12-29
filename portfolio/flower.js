@@ -4,7 +4,7 @@
   const ctx = canvas.getContext('2d')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const small = matchMedia('(max-width: 760px)')
-  let seed, points, sprites, scale, ox, oy, active, start, last=0, raf, pointer
+  let seed, points, sprites, scale, ox, oy, active, start, last=0, raf, pointer, pattern=-1
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
   const {sin, cos, PI, abs, pow, sqrt} = Math
   const noise = () => rnd()+rnd()+rnd()-1.5
@@ -12,7 +12,7 @@
   const smooth = v => (v=clamp(v), v*v*(3-2*v))
   const cx=253, cy=248
   const stem = t => [cx+32*sin(t*5.4)-24*t, cy+t*391]
-  function build(){
+  function buildFlower(){
     seed=782; points=[]
     const count = n=>small.matches?Math.round(n*.5):n
     function dot(x,y,size,tone,delay,kind=0){
@@ -67,10 +67,24 @@
       dot(cx+cos(a)*(146+rnd()*56),cy+sin(a)*98-52, .8+rnd()*1.6,6+i%3,2.22+rnd()*.55,2)
     }
   }
-  function palette(){
+  function buildPattern(data){
+    seed=991; points=[]
+    const flat=data.points, stride=small.matches?2:1
+    for(let i=0;i<flat.length;i+=3*stride){
+      points.push({x:flat[i],y:flat[i+1],size:(1.05+rnd()*1.9)*(small.matches?1.35:1),tone:flat[i+2],
+        delay:rnd()*1.15,kind:1,angle:rnd()*6.28,phase:rnd()*6.28,reach:35+105*rnd(),dx:0,dy:0,vx:0,vy:0})
+    }
+  }
+  function choose(){
+    const list=window.PARTICLE_PATTERNS||[]
+    pattern=Math.floor(Math.random()*(list.length+1))-1
+    if(pattern<0){buildFlower();palette()}
+    else{buildPattern(list[pattern]);palette(list[pattern].colors)}
+  }
+  function palette(custom){
     const dark=document.documentElement.dataset.theme==='dark'
-    const colors=dark?['#428046','#80b646','#afd853','#e0ef77','#ff9026','#ffb21b','#ffda28','#ffed61','#fff495','#ffa22d','#ffd457']:
-      ['#235329','#47802a','#78a92b','#aac432','#db6401','#f49000','#ffb300','#ffc700','#ffda12','#823802','#d47a00']
+    const colors=custom||(dark?['#428046','#80b646','#afd853','#e0ef77','#ff9026','#ffb21b','#ffda28','#ffed61','#fff495','#ffa22d','#ffd457']:
+      ['#235329','#47802a','#78a92b','#aac432','#db6401','#f49000','#ffb300','#ffc700','#ffda12','#823802','#d47a00'])
     sprites=colors.map(color=>{
       const s=document.createElement('canvas');s.width=s.height=40
       const c=s.getContext('2d')
@@ -146,19 +160,19 @@
     }
     if(!still)request()
   }
-  function replay(){start=performance.now();request()}
+  function replay(){choose();start=performance.now();request()}
   new IntersectionObserver(([e])=>{
     active=e.isIntersecting
     if(active)replay()
   }).observe(canvas)
   new ResizeObserver(resize).observe(canvas)
-  new MutationObserver(palette).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
-  small.addEventListener('change',()=>{build();resize()})
+  new MutationObserver(()=>{if(pattern<0)palette()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+  small.addEventListener('change',()=>{if(pattern<0)buildFlower();else buildPattern(window.PARTICLE_PATTERNS[pattern]);resize()})
   reduce.addEventListener('change',replay)
   document.addEventListener('visibilitychange',request)
   canvas.addEventListener('pointermove',interact)
   canvas.addEventListener('pointerdown',interact)
   document.querySelector('#replay').onclick=replay
-  build();palette();resize()
+  choose();resize()
 })()
 

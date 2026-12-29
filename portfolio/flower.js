@@ -70,9 +70,32 @@
   function buildPattern(data){
     seed=991; points=[]
     const flat=data.points, stride=small.matches?2:1
+    let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9
+    for(let i=0;i<flat.length;i+=3){minX=Math.min(minX,flat[i]);maxX=Math.max(maxX,flat[i]);minY=Math.min(minY,flat[i+1]);maxY=Math.max(maxY,flat[i+1])}
+    const W=maxX-minX,H=maxY-minY
     for(let i=0;i<flat.length;i+=3*stride){
-      points.push({x:flat[i],y:flat[i+1],size:(.82+rnd()*1.45)*(small.matches?1.25:1),tone:flat[i+2],
-        delay:rnd()*1.15,kind:1,angle:rnd()*6.28,phase:rnd()*6.28,reach:35+105*rnd(),dx:0,dy:0,vx:0,vy:0})
+      const x=flat[i],y=flat[i+1],nx=(x-minX)/W,ny=(y-minY)/H
+      let delay=rnd()*.25,ox=x,oy=y
+      if(data.name==='citrus-drink'){delay=(1-ny)*1.45+nx*.12;oy=maxY}
+      else if(data.name==='mushrooms'){
+        if(ny>.34){delay=(1-ny)*1.25;oy=maxY}
+        else{const c=nx>.55?[.72,.3]:[.34,.42];delay=.72+Math.hypot(nx-c[0],ny-c[1])*1.7;ox=minX+c[0]*W;oy=minY+c[1]*H}
+      }
+      else if(data.name==='lemons'){
+        const col=data.colors[flat[i+2]],r=parseInt(col.slice(1,3),16),g=parseInt(col.slice(3,5),16),b=parseInt(col.slice(5,7),16)
+        if(r>175&&g>145&&b<135){delay=.72+ny*.55;ox=x;oy=y-26}
+        else{delay=ny*1.05;ox=minX+.62*W;oy=minY}
+      }
+      else if(data.name==='pink-rose'){
+        if(ny>.34){delay=(1-ny)*1.3;oy=maxY}
+        else{delay=.95+Math.hypot(nx-.5,ny-.2)*1.5;ox=minX+.5*W;oy=minY+.34*H}
+      }
+      else if(data.name==='red-spider-lily'){
+        if(ny>.46){delay=(1-ny)*1.25;oy=maxY}
+        else{delay=.82+Math.hypot(nx-.5,ny-.34)*1.9;ox=minX+.5*W;oy=minY+.46*H}
+      }
+      points.push({x,y,ox,oy,size:(.82+rnd()*1.45)*(small.matches?1.25:1),tone:flat[i+2],
+        delay:delay+rnd()*.16,kind:1,angle:rnd()*6.28,phase:rnd()*6.28,reach:35+105*rnd(),dx:0,dy:0,vx:0,vy:0})
     }
   }
   function choose(){
@@ -133,8 +156,8 @@
       if(p.kind){
         x+=(x-cx)*breathe; y+=(y-cy)*breathe
         if(f<1){
-          x+=(1-f)*(cos(a)*p.reach+(cx-x)*.55)
-          y+=(1-f)*(sin(a)*p.reach+55)
+          if(p.ox!==undefined){x=p.ox+(x-p.ox)*f+cos(a)*(1-f)*9;y=p.oy+(y-p.oy)*f+sin(a)*(1-f)*9}
+          else{x+=(1-f)*(cos(a)*p.reach+(cx-x)*.55);y+=(1-f)*(sin(a)*p.reach+55)}
         }
         if(p.kind===2){
           const k=((t-2.2)*.165+p.phase/6.29)%1

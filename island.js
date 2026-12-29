@@ -171,21 +171,29 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
  }
  select()
  function advance(){index=(index+1)%rolls.length;select();spool=1}
- // Anonymous guestbook. No remote calls are made while the keys are empty.
- const cfg=C.guestbook,cloud=!!(cfg.url&&cfg.publishableKey)
- const storage='cinema.local-popcorn.v1'
- const api=cfg.url.replace(/\/$/,'')+'/rest/v1/comments'
- let messages=[],serial=0
- async function request(query,body){
-   const options={headers:{apikey:cfg.publishableKey,Authorization:`Bearer ${cfg.publishableKey}`},signal:AbortSignal.timeout(4000)}
+ // Guestbook is fail-closed until the moderation schema is available.
+ const cfg=C.guestbook
+ let messages=[],serial=0,available=false,failed=false,sending=false
+ async function request(body){
+   if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(cfg.url)||!cfg.publishableKey.startsWith('sb_publishable_'))throw Error()
+   const controller=new AbortController()
+   const timer=setTimeout(()=>controller.abort(),6500)
+   const options={headers:{apikey:cfg.publishableKey},signal:controller.signal,cache:'no-store',redirect:'error',credentials:'omit'}
    if(body){
      options.method='POST'
-     Object.assign(options.headers,{'Content-Type':'application/json'})
+     Object.assign(options.headers,{'Content-Type':'application/json',Prefer:'return=minimal'})
      options.body=JSON.stringify(body)
    }
-   const r=await fetch(api+query,options)
-   if(!r.ok)throw new Error('留言服务暂不可用')
-   if(!body)return r.json()
+   try{
+     const query=body?'':'?select=name,content,status&status=eq.approved&order=created_at.desc&limit=50'
+     const r=await fetch(cfg.url+'/rest/v1/comments'+query,options)
+     if(body){if(r.status!==201)throw Error();return}
+     if(!r.ok)throw Error()
+     const rows=await r.json()
+     if(!Array.isArray(rows))throw Error()
+     return rows.filter(x=>x?.status==='approved'&&typeof x.name==='string'&&typeof x.content==='string')
+      .slice(0,50).map(x=>({nickname:x.name,message:x.content}))
+   }finally{clearTimeout(timer)}
  }
  const puff=new T.IcosahedronGeometry(1,0)
  const butter=new T.MeshStandardMaterial({color:0xffe5a3,roughness:.88})
@@ -221,30 +229,23 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
    if(!feed)return
    feed.replaceChildren()
    $('#tally').textContent=messages.length+' 颗爆米花'
-   if(!messages.length)feed.textContent='还没有留言，来放第一颗吧。'
+   $('#corn button').disabled=!available||sending
+   if(!available)$('#tally').textContent=''
+   if(!available)feed.textContent=failed?'留言服务暂不可用，请稍后再试。':'正在读取已审核留言…'
+   else if(!messages.length)feed.textContent='还没有公开留言，来放第一颗吧。'
    for(const item of messages){
      const div=document.createElement('div'),title=document.createElement('b'),p=document.createElement('p')
      title.textContent=item.nickname;p.textContent=item.message
      div.append(title,p);feed.append(div)
    }
  }
- function localMessages(){
-   try{
-     const list=JSON.parse(localStorage.getItem(storage)||'[]')
-     return Array.isArray(list)?list:[]
-   }catch{return []}
- }
  async function load(){
    const id=++serial
+   available=false;failed=false
    let list
-   try{
-     list=cloud?(await request('?select=*&order=created_at.desc&limit=50'))
-       .map(({name,content})=>({nickname:name,message:content})):localMessages()
-   }catch{
-     list=localMessages()
-   }
+   try{list=await request()}catch{list=null}
    if(id!==serial)return
-   messages=list
+   failed=!list;available=!!list;messages=list||[]
    render()
  }
  load()
@@ -259,44 +260,34 @@ window.installIsland=function({T,S,C,hits,catParts,switchLight,lamps,glow,flare,
     </form><div id="feed"></div>`
    section.querySelector('.hello').textContent=C.quote
    const form=$('#corn'),feedback=$('#feedback')
-   const hint=cloud?'留言会公开展示，请勿填写隐私信息。':'本机体验 · 留言只保存在这个浏览器。'
-   feedback.textContent=hint;render()
-   load()
+   feedback.textContent='留言审核通过后公开，请勿填写隐私信息。'
+   load();render()
    form.onsubmit=async e=>{
      e.preventDefault()
-     const row=Object.fromEntries(Array.from(new FormData(form),([k,v])=>[k,v.trim()]))
-     if(!row.nickname||!row.message){feedback.textContent='昵称和留言都要填哦。';return}
-     const btn=form.querySelector('button')
-     if(btn.disabled)return
-     if(row.message.length>200){feedback.textContent='留言最多 200 字。';return}
-     btn.disabled=true
-     let shared=false
-     if(cloud){
-       try{
-         await request('',{name:row.nickname,content:row.message})
-         shared=true
-       }catch{/* Keep failed submissions private on this device. */}
+     if(sending||!available)return
+     const name=form.elements.nickname.value.trim(),content=form.elements.message.value.trim()
+     if(!name||!content||name.length>20||content.length>200){
+       feedback.textContent='请填写昵称（最多 20 字）和留言（最多 200 字）。';return
      }
+     sending=true;form.querySelector('button').disabled=true
+     feedback.textContent='正在提交…'
      try{
-       serial++
-       if(shared){
-         messages=[row,...messages].slice(0,50)
-       }else{
-         const next=[row,...localMessages()]
-         localStorage.setItem(storage,JSON.stringify(next))
-         messages=next
-       }
-       form.elements.message.value='';render();pop()
-       feedback.textContent=shared?'已公开留言。':'已保存在本机，未确认公开。'
-       if(shared)load()
-     }catch{feedback.textContent='未能确认保存，请检查后重试。'}
-     finally{btn.disabled=false}
+       await request({name,content})
+       if(form.elements.message.value.trim()===content)form.elements.message.value=''
+       feedback.textContent='已收到，审核通过后会显示'
+     }catch{
+       feedback.textContent='未能确认收到，内容已保留在输入框中，请稍后再试。'
+     }finally{
+       sending=false
+       const button=$('#corn button')
+       if(button)button.disabled=!available
+     }
    }
  }
  function tick(now,dt,night){
    const t=reduced.matches?0:now/1000
    const f=Math.sin(t*1.49)*.016
-   for(const {m,y,scale} of cat){m.position.y=y+(y-1.04)*f;m.scale.copy(scale);m.scale.y*=1+f*.62}
+   for(const {m,y,scale} of cat){if(y<1.22)continue;m.position.y=y+(y-1.22)*f;m.scale.copy(scale);m.scale.y*=1+f*.62}
    const pulse=1+.072*Math.sin(t*1.24)
    switchLight.material.color.copy(glow.color).multiplyScalar(pulse)
    switchLight.scale.setScalar(1+.018*Math.sin(t*1.24))

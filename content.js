@@ -1,7 +1,7 @@
 window.content={
  name:'李淇凡', chinese:'李淇凡',
  bio:'山东财经大学 · 数字媒体技术', home:'家乡昆明，现居济南。', tags:['运营','增长','AI 产品'],
- experience:['担任校官方抖音号负责人，和 40 人团队一起，任期内涨粉超 2.2 万。','有一段完整的 AI 猎头行业实习经历。'],
+ experience:['担任校官方抖音号负责人，带领 40 人团队，涨粉 22k+。','有一段完整的 AI 猎头行业实习经历。'],
  phone:'18987584334', email:'purpleblu2323@gmail.com', resume:'portfolio/resume.pdf',
  status:'最近在搭建这座海边电影院。', quote:'爆米花刚出锅，分你一颗喵！',
  works:[
@@ -15,7 +15,7 @@ window.content={
 家乡昆明，现居济南。
 
 运营 / 增长 / AI 产品
-担任校官方抖音号负责人，和 40 人团队一起，任期内涨粉超 2.2 万。
+担任校官方抖音号负责人，带领 40 人团队，涨粉 22k+。
 有一段完整的 AI 猎头行业实习经历。
 
 爱好是 看小说 看电影刷剧 听音乐弹钢琴 制作黑暗料理 摄影一些奇妙的照片 剪辑一些神秘的作品 去个陌生的地方狂走四万步 逛超市的时候把手戳到大米里
@@ -25,8 +25,8 @@ window.content={
 purpleblu2323@gmail.com`,
  portfolio:'https://purpleblu.github.io/roaming-cinema/portfolio/',
  reels:[
-  {name:'Eyesball',image:'reels/eyesball.jpg',url:'https://purpleblu.github.io/eyesball-landing/'},
   {name:'No7ely',image:'reels/no7ely.jpg',url:'https://purpleblu.github.io/puji/'},
+  {name:'Eyesball',image:'reels/eyesball.jpg',url:'https://purpleblu.github.io/eyesball-landing/'},
   {name:'Magnet Mouse',image:'reels/magnet-mouse.jpg',url:'https://purpleblu.github.io/magnet-mouse/template/'},
   {name:'Collarbone Swing',image:'reels/collarbone-swing.jpg',url:'https://purpleblu.github.io/collarbone-swing/'}
  ],

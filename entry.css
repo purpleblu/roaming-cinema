@@ -1,0 +1,44 @@
+body #cover{background:radial-gradient(ellipse at 50% 53%,#192942b8,#080e19db)}
+body #enter span{transform:translateY(-2vh)}
+#invitation{display:flex;align-items:center;position:absolute;top:calc(53% + clamp(26px,4.8vw,76px));left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffe5ae}
+#invitation svg{position:absolute;right:calc(100% + 10px);top:-7px;transform:rotate(4deg)}
+#hint{font:400 14px/2 system-ui;letter-spacing:2px}
+#gate{position:fixed;inset:0;pointer-events:none;z-index:9;color:#eee4d1;font-size:14px}
+#gate a,#gate button{position:absolute;color:inherit;pointer-events:auto;padding:14px;letter-spacing:.08em}
+#gate a:hover,#gate button:hover{color:#ffe29b}
+#gate .folio{top:max(3vh,env(safe-area-inset-top));right:3vw}
+#gate .lite,#pass{bottom:max(3vh,env(safe-area-inset-bottom));font-size:13px}
+#gate .lite{left:3vw;opacity:.8}#pass{right:3vw}
+#notice{position:absolute;bottom:14%;text-align:center;width:100%;font-size:13px}
+.ready #gate{display:none}body:not(.ready) .autograph{visibility:hidden}
+.flying #gate a,.flying #pass{text-shadow:0 1px 5px #081325}
+#menuBtn,#options{background:#fff3d9f5;border-radius:22px;pointer-events:auto;font-size:14px;color:#602919}
+#menuBtn{padding:10px 17px}
+#options{position:absolute;top:calc(100% + 8px);right:0;padding:8px;box-shadow:0 12px 28px #10172940;max-height:60dvh;overflow:auto}
+#options>*{display:block;padding:12px 18px;text-align:left;border-radius:18px;width:100%}
+#options>*:hover{background:#f5deb8;text-decoration:none}
+body.ready header{z-index:7}
+body.ready:not(.aquatic) header{flex-direction:row;justify-content:flex-end;align-items:center}
+body.ready:not(.aquatic) header nav{display:flex}
+body.ready:not(.aquatic) header nav button{white-space:nowrap}
+@media(max-width:930px),(orientation:portrait){
+ body.ready header nav button:not([data-id="1"]),body.ready header #time,body.ready #contacts,body.ready #rotateHint{display:none}
+ body.ready header{top:max(18px,env(safe-area-inset-top));gap:6px}
+ body.ready header nav{padding:0}
+ body.ready header nav button,#menuBtn{font:500 13px system-ui;padding:11px 15px;min-height:42px}
+ body.ready .autograph{top:max(24px,calc(env(safe-area-inset-top) + 6px));width:min(32vw,128px);height:30px}
+ .portrait.ready #guide{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 67px);left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+ #gate .lite{left:2vw}
+ #gate .folio{right:2vw}
+ #hint{font-size:13px}
+ #invitation svg{width:37px}
+}
+@media(max-height:480px){body.ready #options{max-height:68vh}#invitation{top:69%}}
+@media(prefers-reduced-motion:reduce){body #cover,body #sky,body:before{transition:none}body #guide{animation:none}}
+
+
+@media(min-width:931px) and (orientation:landscape){
+ #options [data-area],#options #light{display:none}
+}
+body:not(.ready) #cover #enter #invitation{transition:opacity .25s}
+body.flying #cover #enter #invitation{opacity:0}

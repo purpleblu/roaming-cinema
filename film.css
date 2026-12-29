@@ -1,0 +1,67 @@
+body{--bar:clamp(48px,7vh,88px);--stock:grayscale(1) contrast(1.13) brightness(1.22) sepia(.13)}
+body:not(.ready)::before,body:not(.ready)>canvas,body:not(.ready) #sky{filter:var(--stock)}
+body:not(.ready):not(.flying)>canvas{opacity:1;pointer-events:none}
+body:not(.projector):not(.ready)::before{background: url(opening.png) center/ min(100vw,133.67vh) auto no-repeat,radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533)}
+body:not(.ready) #cover{background:radial-gradient(ellipse at center,transparent 35%,#0002 65%,#020202a3),linear-gradient(#02020255,transparent 30% 70%,#0004);overflow:hidden;color:#f7f2df;transition:none}
+#cover:before{content:"";position:absolute;inset:-50%;background:var(--grain);opacity:.175;pointer-events:none;animation:grain .55s steps(1) infinite}
+#cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 8%,#fff1 8.06%,transparent 8.14% 89%,#fff1 89.06%,transparent 89.15%);animation:scratch 3.7s steps(1) infinite}
+@keyframes scratch{0%,47%,56%,98%{opacity:0}48%,54%{opacity:1;transform:translateX(1%)}50%,55%,99%{opacity:.6;transform:translateX(.95%)}}
+@keyframes grain{0%{transform:translate(3%,1%)}16%{transform:translate(-5%,-2%)}32%{transform:translate(2%,6%)}49%{transform:translate(-2%,-5%)}66%{transform:translate(-7%,4%)}82%{transform:translate(8%,-3%)}}
+#gate:before,#gate:after{content:"";position:absolute;left:0;right:0;height:var(--bar);background:#090909;z-index:-1;transition:transform .85s ease-in-out}
+#gate:before{top:0}#gate:after{bottom:0}
+#gate{color:#e4dfd6;font-size:13px;isolation:isolate}
+#gate .folio,#cinemaName{top:calc(var(--bar) / 2);transform:translateY(-50%)}
+#gate .lite,#counter,#gate #pass{bottom:calc(var(--bar) / 2);transform:translateY(50%)}
+#gate .folio,#gate #pass,#counter{right:max(4vw,env(safe-area-inset-right))}
+#gate .lite,#cinemaName{left:max(4vw,env(safe-area-inset-left))}
+#cinemaName,#counter{position:absolute;letter-spacing:.22em}
+#cinemaName{font:500 15px/1.2 "Songti SC",SimSun,serif;letter-spacing:.2em}
+#counter{font:12px/1.2 Consolas,monospace;letter-spacing:.14em;color:#c7c5bf}
+#gate a,#gate button{padding:13px 0}
+body #enter #titleCard{position:absolute;top:calc(var(--bar) + 5vh);width:100%;transform:translateY(-50%);font:400 clamp(21px,3.2vh,50px)/1.6 "Songti SC",STSong,SimSun,serif;letter-spacing:.23em;text-indent:.23em;text-shadow:0 1px 7px #000;color:#fff9ec;animation:none}
+body #enter #invitation{top:auto;bottom:calc(var(--bar) + 4.4vh);transform:translate(-50%,50%);color:#fff7e8;text-shadow:0 1px 5px #000}
+#hint{letter-spacing:.18em}
+body #enter svg{height:23px;top:-3px;opacity:.9}
+body #notice{bottom:calc(var(--bar) + 9vh);font-size:12px}
+@media(orientation:portrait){
+ body{--bar:max(7svh,calc(env(safe-area-inset-top) + 35px),calc(env(safe-area-inset-bottom) + 34px),52px)}
+ body #enter #titleCard{top:20%;font-size:clamp(18px,5.65vw,32px);letter-spacing:.17em}
+ body #enter #invitation{bottom:19%}
+
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){
+ body #enter #titleCard{top:14%}
+ body #enter #invitation{bottom:13%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body{--bar:35px}
+ body #enter #titleCard{top:13%;font-size:16px}
+ body #enter #invitation{bottom:12%}
+ #hint,#gate .lite,#gate .folio,#cinemaName{font-size:12px}
+}
+body.flying:not(.ready)>canvas,body.flying:not(.ready):before,body.flying:not(.ready) #sky{filter:grayscale(0) contrast(1) brightness(1) sepia(0);transition:filter 1.55s .18s ease-in-out;animation:none}
+body.flying:not(.ready) #cover{opacity:0;transition:opacity 1.25s ease}
+.flying #gate:before{transform:translateY(-102%)}
+.flying #gate:after{transform:translateY(102%)}
+.flying #gate #counter,.flying #cinemaName{opacity:0;transition:opacity .32s}
+.flying #gate #pass{padding:10px;text-shadow:0 1px 4px #000}
+@media(prefers-reduced-motion:reduce){#cover:before,#cover:after{animation:none}}
+
+
+body.night:not(.ready):not(.flying)>canvas{opacity:1}
+body.flying .autograph{visibility:hidden}
+body:not(.ready) #cover:before{opacity:.125}
+body:not(.ready) #enter{overflow:hidden}
+
+@media (orientation:portrait) and (max-width:760px),(orientation:portrait) and (pointer:coarse){
+ body:not(.projector):not(.ready)::before{background-image:url(portrait.png),radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533);background-size:100vw auto,cover}
+}
+body.night:not(.projector):not(.ready)>canvas{opacity:0}
+@media (max-height:480px) and (orientation:landscape){
+ body #enter #invitation svg{height:16px;top:2px;right:100%}
+ body #enter #invitation{bottom:calc(var(--bar) + 12px)}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){
+ body #enter #titleCard{top:13%}
+ body #enter #invitation{bottom:12%}
+}

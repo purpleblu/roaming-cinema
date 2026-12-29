@@ -61,3 +61,7 @@ $('dialog').onclick=e=>{
 addEventListener('scroll',update,{passive:true})
 new ResizeObserver(update).observe(article)
 read().catch(()=>{article.textContent='文章暂时无法载入，请刷新重试。'})
+
+if(new URLSearchParams(location.search).has('lite')){
+ document.querySelectorAll('a[href="./#roof"]').forEach(a=>a.href="lite.html#roof")
+}

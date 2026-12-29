@@ -71,7 +71,7 @@
     seed=991; points=[]
     const flat=data.points, stride=small.matches?2:1
     for(let i=0;i<flat.length;i+=3*stride){
-      points.push({x:flat[i],y:flat[i+1],size:(1.05+rnd()*1.9)*(small.matches?1.35:1),tone:flat[i+2],
+      points.push({x:flat[i],y:flat[i+1],size:(.82+rnd()*1.45)*(small.matches?1.25:1),tone:flat[i+2],
         delay:rnd()*1.15,kind:1,angle:rnd()*6.28,phase:rnd()*6.28,reach:35+105*rnd(),dx:0,dy:0,vx:0,vy:0})
     }
   }
@@ -160,7 +160,7 @@
     }
     if(!still)request()
   }
-  function replay(){choose();start=performance.now();request()}
+  function replay(){start=performance.now();request()}
   new IntersectionObserver(([e])=>{
     active=e.isIntersecting
     if(active)replay()
@@ -172,7 +172,6 @@
   document.addEventListener('visibilitychange',request)
   canvas.addEventListener('pointermove',interact)
   canvas.addEventListener('pointerdown',interact)
-  document.querySelector('#replay').onclick=replay
   choose();resize()
 })()
 

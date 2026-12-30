@@ -1033,7 +1033,8 @@ for(let i of [-1,1]){
 parent=S
 let pos=.291,goal=pos,keys={},night=false
 const C=window.content,D=$('dialog'),section=$('section'),tip=$('#tip'),time=$('#time')
-$('#contacts').innerHTML='<a href="tel:'+C.phone+'">'+C.phone+'</a><a href="mailto:'+C.email+'">'+C.email+'</a>'
+const audience=document.documentElement.dataset.audience||'public',isHR=audience!=='public'
+$('#contacts').innerHTML=(isHR?'<a href="tel:'+C.phone+'">'+C.phone+'</a>':'')+'<a href="mailto:'+C.email+'">'+C.email+'</a>'
 let active=-1,start=performance.now(),entered=0
 function toggle(){night=!night;document.body.classList.toggle('night',night);time.textContent=night?'☾　夜晚':'☀　傍晚';sky.intensity=night?.58:1.65;sky.color.set(night?0x97b4fc:0xfff2e2);sun.intensity=night?.81:2.15;sun.color.set(night?0xb7dafa:0xffdfb0);lamps.forEach((l,i)=>l.intensity=night?[5.1,6.35,10,6.4,2.1,3.24,2.3,4.3,3.4,3.56][i]:[1,1,1.4,2,1,1,.3,.38,.46,.45][i])
 lamps[6].color.setHex(0x36e9fa);lamps[2].color.setHex(0xffcb82);lamps[5].color.setHex(0xffae56)
@@ -1077,7 +1078,7 @@ function cinema(){
 }
 function show(k){
  if(k===6)return toggle()
- if(k===1){location.assign("portfolio/");return}
+ if(k===1){location.assign("portfolio/"+(isHR?"?for="+audience:""));return}
  if(k===9){$('#reel-link').click();return}
  if(k===10){island.advance();cinema();return}
  if(k===4)return cinema()
@@ -1092,7 +1093,7 @@ D.dataset.area=k
  if(k===3)island.counter()
  if(k===5)section.innerHTML='<h2>联系我</h2>'+contact
  if(k===0){
-  section.innerHTML='<h2>'+C.chinese+'</h2><p class="bio"></p><h3>联系我</h3>'+contact+'<a class="action" download href="'+C.resume+'">下载简历</a>'
+  section.innerHTML='<h2>'+C.chinese+'</h2><p class="bio"></p><h3>联系我</h3>'+contact+(isHR?'<a class="action" download href="'+C.resume+'">下载简历</a>':'')
   section.querySelector('.bio').textContent=C.profile.slice(C.chinese.length+1).split('\n\n联系我')[0]
  }
  D.showModal()}

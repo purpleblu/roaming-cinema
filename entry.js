@@ -18,7 +18,7 @@
   fail(){
    if(ticket.failed)return
    ticket.failed=true;clearTimeout(timer);clearTimeout(wait)
-   location.replace('lite.html?fallback=1'+location.hash)
+   location.replace('lite.html?fallback=1'+(params.get('for')?'&for='+params.get('for'):'')+location.hash)
   }
  }
  // Small, tiled film stock; no full-screen pixel processing.

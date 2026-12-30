@@ -13,6 +13,7 @@
     ? [...window.portfolio.projects].sort((a, b) => version.order.indexOf(a.id) - version.order.indexOf(b.id))
     : window.portfolio.projects
   if (version) {
+    document.querySelectorAll('a[href="https://purpleblu.github.io/roaming-cinema/"]').forEach(a => { a.href = 'https://purpleblu.github.io/roaming-cinema/?for=' + audience })
     document.querySelector('#direction-title').textContent = version.title
     document.querySelector('#direction-intro').innerHTML = version.intro
   }

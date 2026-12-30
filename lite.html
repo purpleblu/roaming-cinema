@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>李淇凡的个人网站 · 轻量模式</title>
+<title>李淇凡的个人网站 · 轻量模式</title><script>const _aud=new URLSearchParams(location.search).get('for');document.documentElement.dataset.audience=['ai','content','overseas','general'].includes(_aud)?_aud:'public'</script><style>html[data-audience='public'] [data-hr]{display:none!important}</style>
 <link rel="icon" href="portfolio/bloom.svg">
 <style>
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ figure{margin:28px auto}
  figure a[href="#films"]{top:50%!important;left:80%!important}
 }
 </style></head><body>
-<header><div><b>Li Qifan　</b><small>轻量模式</small></div><nav><a href="portfolio/">作品集 ↗</a><a href="#contact">联系</a><a href="portfolio/resume.pdf" download>简历 ↓</a></nav></header>
+<header><div><b>Li Qifan　</b><small>轻量模式</small></div><nav><a href="portfolio/">作品集 ↗</a><a href="#contact">联系</a><a data-hr href="portfolio/resume.pdf" download>简历 ↓</a></nav></header>
 <main><h1>李淇凡的个人网站</h1><p id="state">点一下岛上的路标，选个地方逛逛。</p>
 <figure><img src="island-night.png" width="1750" height="1230" style="height:auto" alt="夜色里的电影院，沿着海滩通向放映机">
 <a class="pin" href="#about" style="left:25%;top:43%">前台 · 简介</a>
@@ -55,8 +55,8 @@ figure{margin:28px auto}
 <a class="pin" href="#fish" style="left:48%;top:79%">水族馆</a>
 </figure></main>
 <footer><a href="./?intro=1">尝试 3D 入场 ↗</a><a href="#films">四卷作品胶片</a><a href="#about">关于李淇凡</a></footer>
-<aside id="about"><article><a href="#" class="close" aria-label="关闭">×</a><h2>李淇凡</h2><p>山东财经大学 · 数字媒体技术<br>家乡昆明，现居济南。<br><br>运营 / 增长 / AI 产品<br>担任校官方抖音号负责人，带领 40 人团队，涨粉 22k+。<br>有一段完整的 AI 猎头行业实习经历。<br><br>爱好是 看小说 看电影刷剧 听音乐弹钢琴 制作黑暗料理 摄影一些奇妙的照片 剪辑一些神秘的作品 去个陌生的地方狂走四万步 逛超市的时候把手戳到大米里</p><h3>联系我</h3><a href="tel:18987584334">18987584334</a><a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com</a><a href="portfolio/">查看全部作品 ↗</a><a href="#contact">联系方式与简历</a></article></aside>
-<aside id="contact"><article><a href="#" class="close" aria-label="关闭">×</a><h2>联系我</h2><a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com</a><a href="tel:18987584334">18987584334</a><a href="portfolio/resume.pdf" download>下载简历 ↓</a></article></aside>
+<aside id="about"><article><a href="#" class="close" aria-label="关闭">×</a><h2>李淇凡</h2><p>山东财经大学 · 数字媒体技术<br>家乡昆明，现居济南。<br><br>运营 / 增长 / AI 产品<br>担任校官方抖音号负责人，带领 40 人团队，涨粉 22k+。<br>有一段完整的 AI 猎头行业实习经历。<br><br>爱好是 看小说 看电影刷剧 听音乐弹钢琴 制作黑暗料理 摄影一些奇妙的照片 剪辑一些神秘的作品 去个陌生的地方狂走四万步 逛超市的时候把手戳到大米里</p><h3>联系我</h3><a data-hr href="tel:18987584334">18987584334</a><a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com</a><a href="portfolio/">查看全部作品 ↗</a><a href="#contact">联系方式</a></article></aside>
+<aside id="contact"><article><a href="#" class="close" aria-label="关闭">×</a><h2>联系我</h2><a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com</a><a data-hr href="tel:18987584334">18987584334</a><a data-hr href="portfolio/resume.pdf" download>下载简历 ↓</a></article></aside>
 <aside id="roof"><article><a href="#" class="close" aria-label="关闭">×</a><h2>天台文章</h2><a href="read.html?post=yiqie-ru-ni-suo-jian&lite=1">一切如你所见 ↗</a></article></aside>
 <aside id="fish"><article><a href="#" class="close" aria-label="关闭">×</a><h2>岛屿背后</h2><img loading="lazy" src="aquarium.jpg" alt="电影院背面的水族馆"></article></aside>
 <aside id="films"><article><a href="#" class="close" aria-label="关闭">×</a><h2>海边放映厅</h2>
@@ -65,6 +65,7 @@ figure{margin:28px auto}
 <a href="https://purpleblu.github.io/magnet-mouse/template/">03　磁力鼠 ↗</a>
 <a href="https://purpleblu.github.io/collarbone-swing/">04　Collarbone Swing ↗</a></article></aside>
 <script>
+if(document.documentElement.dataset.audience!=='public'){const q='?for='+document.documentElement.dataset.audience;document.querySelectorAll('a[href="portfolio/"]').forEach(a=>a.href='portfolio/'+q);document.querySelector('footer a[href^="./"]').href='./'+q+'&intro=1'}
 if(location.search.includes('fallback'))document.getElementById('state').textContent='3D 场景未能载入，已为你切换到轻量模式。'
 document.onkeydown=e=>{if(e.key==='Escape')location.hash=''}
 document.onclick=e=>{if(e.target.tagName==='ASIDE')location.hash=''}

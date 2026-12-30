@@ -280,3 +280,6 @@ dd{line-height:1.85;color:var(--muted)}
   .direction p{font-size:clamp(11px,1.43vw,14px);line-height:1.7}
   .discover{bottom:0}
 }
+
+/* 公开版默认隐藏简历与手机号，岗位版链接才显示 */
+html[data-audience='public'] [data-hr]{display:none!important}

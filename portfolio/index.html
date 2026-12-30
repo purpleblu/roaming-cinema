@@ -12,10 +12,12 @@
       document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light')
     }
     try { setTheme(localStorage.getItem('qifan-theme')) } catch { setTheme() }
+    const audience = new URLSearchParams(location.search).get('for')
+    document.documentElement.dataset.audience = ['ai','content','overseas','general'].includes(audience) ? audience : 'public'
   </script>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="content.js?v=6"></script>
-  <script defer src="main.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="content.js?v=7"></script>
+  <script defer src="main.js?v=7"></script>
   <script defer src="patterns.js"></script>
   <script defer src="flower.js"></script>
 </head>
@@ -35,7 +37,7 @@
       <a href="#works">作品</a><a href="#about">关于我</a><a href="#contact">联系</a>
       <a class="home" href="https://purpleblu.github.io/roaming-cinema/" target="_blank" rel="noopener">个人主页 <svg><use href="#up-right"/></svg></a>
     </nav>
-    <a class="resume" href="resume.pdf" download="李淇凡-简历.pdf">下载简历 <svg><use href="#download"/></svg></a>
+    <a class="resume" data-hr href="resume.pdf" download="李淇凡-简历.pdf">下载简历 <svg><use href="#download"/></svg></a>
     <button id="theme" aria-label="切换深浅模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
     <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开菜单"><i></i><i></i></button>
   </div>
@@ -50,8 +52,8 @@
       <canvas aria-label="粒子组成的图案，触碰可以拨动粒子"></canvas>
     </div>
     <div class="direction">
-      <h2>AI 产品与内容运营</h2>
-      <p>我做了一款给钢琴谱自动标音的工具，<br>也和 40 人团队一起，让校官抖涨粉超 2.2 万。</p>
+      <h2 id="direction-title">AI 产品与内容运营</h2>
+      <p id="direction-intro">我做了一款给钢琴谱自动标音的工具，<br>也和 40 人团队一起，让校官抖涨粉超 2.2 万。</p>
     </div>
     <a class="discover" href="#works">查看作品　↓</a>
   </section>
@@ -74,8 +76,8 @@
     <div id="contact">
       <h3>联系我</h3>
       <a href="mailto:purpleblu2323@gmail.com">purpleblu2323@gmail.com <svg><use href="#up-right"/></svg></a>
-      <a href="tel:+8618987584334">+86 189 8758 4334</a>
-      <a class="line-link" href="resume.pdf" download="李淇凡-简历.pdf">下载简历 PDF <svg><use href="#download"/></svg></a>
+      <a data-hr href="tel:+8618987584334">+86 189 8758 4334</a>
+      <a class="line-link" data-hr href="resume.pdf" download="李淇凡-简历.pdf">下载简历 PDF <svg><use href="#download"/></svg></a>
     </div>
   </section>
 </main>

@@ -1,6 +1,21 @@
 (() => {
   'use strict'
-  const { projects, filters } = window.portfolio
+  const { filters } = window.portfolio
+  const audience = document.documentElement.dataset.audience || 'public'
+  const versions = {
+    ai: { title: 'AI 产品', intro: '我做了一款给钢琴谱自动标音的工具，<br>也把反复调参数的视觉效果做成了模板。', order: ['no7ely','eyesball','magnet-mouse','cinema','creative','video','collarbone-swing'] },
+    content: { title: '内容运营', intro: '我和 40 人团队一起，让校官抖涨粉超 2.2 万，<br>单条视频最高播放 72.8 万。', order: ['video','creative','cinema','eyesball','no7ely','magnet-mouse','collarbone-swing'] },
+    overseas: { title: '出海运营', intro: '我熟悉海外社媒与 AI 工具，<br>也做过一整套英文出海企业官网。', order: ['collarbone-swing','video','eyesball','no7ely','cinema','magnet-mouse','creative'] },
+    general: { title: 'AI 产品与内容运营', intro: '我做了一款给钢琴谱自动标音的工具，<br>也和 40 人团队一起，让校官抖涨粉超 2.2 万。', order: null }
+  }
+  const version = versions[audience]
+  const projects = version && version.order
+    ? [...window.portfolio.projects].sort((a, b) => version.order.indexOf(a.id) - version.order.indexOf(b.id))
+    : window.portfolio.projects
+  if (version) {
+    document.querySelector('#direction-title').textContent = version.title
+    document.querySelector('#direction-intro').innerHTML = version.intro
+  }
   const $ = selector => document.querySelector(selector)
   const projectList = $('#projects')
   const filterBar = $('#filters')

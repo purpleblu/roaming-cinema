@@ -1,6 +1,6 @@
 # 李淇凡的个人网站
 
-[个人主页](https://purpleblu.github.io/roaming-cinema/) · [作品集](https://purpleblu.github.io/roaming-cinema/portfolio/) · [天台文章](https://purpleblu.github.io/roaming-cinema/#roof)
+[个人主页](https://purpleblu.github.io/) · [作品集](https://purpleblu.github.io/portfolio/) · [天台文章](https://purpleblu.github.io/#roof)
 
 ## 预览
 

@@ -87,7 +87,7 @@ window.portfolio = {
       cover: 'front.webp', alt: '夜色里亮着灯的海边微缩电影院',
       summary: '在海滩换一卷胶片，绕到影院背面，和鲨鱼打个招呼。',
       role: '场景设计与交互开发', read: '交互设计',
-      links: [['进入电影院', 'https://purpleblu.github.io/roaming-cinema/']],
+      links: [['进入电影院', 'https://purpleblu.github.io/']],
       intro: '我把个人网站放进一座可以绕着走的海边电影院。有人来找作品和简历，也有人只是想随处逛逛。',
       facts: [
         ['给内容找个去处', '前台放简介，影厅通往作品集，天台放文章。走到海边，放映机里装着四个网站的胶卷。绕到背面，还藏着一座水族馆。'],

@@ -23,7 +23,7 @@ window.content={
 联系我
 18987584334
 purpleblu2323@gmail.com`,
- portfolio:'https://purpleblu.github.io/roaming-cinema/portfolio/',
+ portfolio:'https://purpleblu.github.io/portfolio/',
  reels:[
   {name:'No7ely',image:'reels/no7ely.jpg',url:'https://purpleblu.github.io/puji/'},
   {name:'Eyesball',image:'reels/eyesball.jpg',url:'https://purpleblu.github.io/eyesball-landing/'},

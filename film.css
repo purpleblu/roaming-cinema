@@ -1,7 +1,7 @@
 body{--bar:clamp(48px,7vh,88px);--stock:grayscale(1) contrast(1.13) brightness(1.22) sepia(.13)}
 body:not(.ready)::before,body:not(.ready)>canvas,body:not(.ready) #sky{filter:var(--stock)}
 body:not(.ready):not(.flying)>canvas{opacity:1;pointer-events:none}
-body:not(.projector):not(.ready)::before{background: url(opening.png) center/ min(100vw,133.67vh) auto no-repeat,radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533)}
+body:not(.projector):not(.ready)::before{background: url(opening.webp) center/ min(100vw,133.67vh) auto no-repeat,radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533)}
 body:not(.ready) #cover{background:radial-gradient(ellipse at center,transparent 35%,#0002 65%,#020202a3),linear-gradient(#02020255,transparent 30% 70%,#0004);overflow:hidden;color:#f7f2df;transition:none}
 #cover:before{content:"";position:absolute;inset:-50%;background:var(--grain);opacity:.175;pointer-events:none;animation:grain .55s steps(1) infinite}
 #cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 8%,#fff1 8.06%,transparent 8.14% 89%,#fff1 89.06%,transparent 89.15%);animation:scratch 3.7s steps(1) infinite}
@@ -54,7 +54,7 @@ body:not(.ready) #cover:before{opacity:.125}
 body:not(.ready) #enter{overflow:hidden}
 
 @media (orientation:portrait) and (max-width:760px),(orientation:portrait) and (pointer:coarse){
- body:not(.projector):not(.ready)::before{background-image:url(portrait.png),radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533);background-size:100vw auto,cover}
+ body:not(.projector):not(.ready)::before{background-image:url(portrait.webp),radial-gradient(ellipse at 55% 80%,#375983,#1a3459 55%,#0b1533);background-size:100vw auto,cover}
 }
 body.night:not(.projector):not(.ready)>canvas{opacity:0}
 @media (max-height:480px) and (orientation:landscape){
